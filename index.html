@@ -621,8 +621,8 @@ const BELTS = [
       },
       {
         id: "jo8",
-        label: "Riposte simple (1 coup)",
-        desc: "Riposter avec 1 coup apr\xE8s avoir esquiv\xE9 une attaque."
+        label: "Riposte / remise simple (1 coup)",
+        desc: "Donner 1 coup \xE0 la suite d'une attaque re\xE7ue."
       },
       {
         id: "jo9",
@@ -647,7 +647,7 @@ const BELTS = [
         label: "Les 3 distances de combat",
         answer: "Longue distance : coups de pied de face/c\xF4t\xE9/circulaire. Mi-distance : coups de poing longs + coups de pied courts. Courte distance : uppercuts, crochets courts."
       },
-      { id: "jot5", label: "Nommer et d\xE9finir les parades", answer: "Parade bloquante : arr\xEAter le coup adverse (gant, avant-bras, tibia). Parade chass\xE9e : d\xE9vier le coup adverse hors de sa trajectoire." },
+      { id: "jot5", label: "Qu'est-ce qu'une parade ?", answer: "Une parade est une d\xE9viation de l'attaque adverse gr\xE2ce \xE0 un mouvement d\xE9fensif." },
       { id: "jot4", label: "Quels sont les fondamentaux du full contact ?", answer: FOND }
     ],
     physique: []
@@ -674,7 +674,7 @@ const BELTS = [
       { id: "o6", label: "Liaisons 4 coups", desc: "Encha\xEEnements poing/pied, pied/poing avec les 4 membres." },
       { id: "o7", label: "Esquives / Parades sur 2 coups adverses", desc: "Parer et esquiver des attaques encha\xEEn\xE9es \xE0 2 coups." },
       { id: "o8", label: "D\xE9calages d\xE9fensifs + d\xE9but offensifs", desc: "D\xE9calages d\xE9fensifs consolid\xE9s, premiers d\xE9calages offensifs." },
-      { id: "o9", label: "Ripostes (2 coups)", desc: "Riposte encha\xEEn\xE9e sur attaque adverse." },
+      { id: "o9", label: "Ripostes / remises (2 coups)", desc: "Encha\xEEner 2 coups \xE0 la suite d'une attaque re\xE7ue." },
       { id: "o10", label: "Contre-attaques simples", desc: "Contre-attaque sur une attaque simple adverse." },
       { id: "o11", label: "Pr\xE9cision sur tous les niveaux", desc: "Toucher de fa\xE7on contr\xF4l\xE9e au niveau moyen et au niveau haut." },
     ],
@@ -697,7 +697,7 @@ const BELTS = [
         label: "R\xE8gles de s\xE9curit\xE9 en assaut",
         answer: "Protections obligatoires, contr\xF4le obligatoire, arr\xEAt sur appel arbitre, zones interdites (nuque, arri\xE8re t\xEAte, zones basses)."
       },
-      { id: "ot5", label: "Diff\xE9rence entre riposte et contre-attaque", answer: "Riposte : attaquer juste apr\xE8s avoir d\xE9fendu (parade ou esquive). Contre-attaque : attaquer pendant l'attaque adverse." },
+      { id: "ot5", label: "Diff\xE9rence entre riposte (ou remise) et contre-attaque", answer: "Riposte ou remise : attaque donn\xE9e \xE0 la suite d'une attaque re\xE7ue. Contre-attaque : attaque effectu\xE9e en m\xEAme temps que l'attaque re\xE7ue." },
       { id: "ot4", label: "Quels sont les fondamentaux du full contact ?", answer: FOND }
     ],
     physique: []
@@ -777,7 +777,7 @@ const BELTS = [
       { id: "v7", label: "Liaisons 4 coups", desc: "Poing/pied et pied/poing avec les 4 membres." },
       { id: "v8", label: "Esquives / Parades sur 2-3 coups adverses", desc: "Parer et esquiver sur attaques encha\xEEn\xE9es." },
       { id: "v9", label: "D\xE9calages offensifs et d\xE9fensifs", desc: "D\xE9calages dans les deux sens." },
-      { id: "v10", label: "Ripostes sur 2 coups adverses", desc: "Riposter apr\xE8s 2 coups adverses." },
+      { id: "v10", label: "Ripostes / remises sur 2 coups adverses", desc: "Riposter apr\xE8s 2 coups adverses." },
       { id: "v11", label: "Contre-attaques sur 2 coups", desc: "Contre-attaque sur attaque adverse de 2 coups." },
       { id: "v13", label: "Gestion des cordes / limites", desc: "Surprendre l'adversaire en jouant les limites." },
       { id: "v14", label: "Pr\xE9cision tous niveaux + intro tourn\xE9s/saut\xE9s", desc: "Toucher pr\xE9cis. Introduction aux techniques avanc\xE9es." }
@@ -888,7 +888,7 @@ const BELTS = [
       { id: "bl8", label: "Liaisons poing/pied/poing et pied/poing/pied", desc: "Encha\xEEnements altern\xE9s complexes." },
       { id: "bl9", label: "Combinaison parade + esquive dans l'encha\xEEnement", desc: "D\xE9fenses combin\xE9es dans la m\xEAme s\xE9quence." },
       { id: "bl10", label: "D\xE9bordements offensifs et d\xE9fensifs", desc: "D\xE9bordements dans les deux sens." },
-      { id: "bl11", label: "Ripostes sur attaques complexes", desc: "Riposter sur une attaque complexe adverse." },
+      { id: "bl11", label: "Ripostes / remises sur attaques complexes", desc: "Riposter sur une attaque complexe adverse." },
       { id: "bl12", label: "Coups d'arr\xEAt", desc: "Stopper l'adversaire dans son action." },
       { id: "bl13", label: "Feintes (toutes formes)", desc: "Feintes de coups, de corps, de cibles." },
       { id: "bl14", label: "Coup de pied chass\xE9 + revers ma\xEEtris\xE9s", desc: "Chass\xE9 et revers ex\xE9cut\xE9s avec puissance et contr\xF4le." },
@@ -945,7 +945,7 @@ const BELTS = [
       { id: "bm7", label: "Attaques selon les opportunit\xE9s cr\xE9\xE9es", desc: "Frapper selon les ouvertures, pas au hasard." },
       { id: "bm8", label: "Alternance parades + esquives en r\xE9action", desc: "Combiner les d\xE9fenses en r\xE9ponse \xE0 l'attaque adverse." },
       { id: "bm9", label: "D\xE9bordements int\xE9rieur / ext\xE9rieur", desc: "D\xE9bordements des deux c\xF4t\xE9s selon la situation." },
-      { id: "bm10", label: "Introduction ripostes multi-coups", desc: "Riposter avec plusieurs coups en combinant." }
+      { id: "bm10", label: "Introduction ripostes / remises multi-coups", desc: "Riposter avec plusieurs coups en combinant." }
     ],
     assaut: [
       { id: "bma1", label: "Anticipation et lecture de l'adversaire" },
@@ -998,7 +998,7 @@ const BELTS = [
       { id: "m7", label: "Liaisons poing/pied/poing opportunes", desc: "Encha\xEEnements complexes adapt\xE9s \xE0 la situation." },
       { id: "m8", label: "Alternance parades + esquives en r\xE9action", desc: "Combiner les d\xE9fenses selon l'attaque adverse." },
       { id: "m9", label: "D\xE9bordements int\xE9rieur / ext\xE9rieur", desc: "Les deux c\xF4t\xE9s de fa\xE7on opportune." },
-      { id: "m10", label: "Ripostes multi-coups", desc: "Ripostes encha\xEEn\xE9es en combinant avec la boxe adverse." },
+      { id: "m10", label: "Ripostes / remises multi-coups", desc: "Ripostes encha\xEEn\xE9es en combinant avec la boxe adverse." },
       { id: "m11", label: "Contre-attaques / Neutralisation", desc: "Contrer et neutraliser la boxe adverse." },
       { id: "m12", label: "Feintes pour cr\xE9er des opportunit\xE9s", desc: "Perturber et surprendre l'adversaire." },
       { id: "m13", label: "Gestion strat\xE9gique de l'espace", desc: "Utiliser l'espace de fa\xE7on strat\xE9gique." },
