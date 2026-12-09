@@ -241,6 +241,8 @@ window.CLUB = {
     .ev-stu .tag.g{color:#1A5E20;background:#E8F5E9}
     .ev-stu .chg{flex-shrink:0;border:none;border-left:1.5px solid var(--ev-line);background:#FBF9F3;color:var(--ev-red);font-size:12px;font-weight:700;padding:0 7px;min-width:66px;line-height:1.2}
     .ev-stu.on .chg{border-left-color:#E6D9B0;background:#F6EFD9}
+    .ev-stu .chg.rm{color:#B3261E;min-width:60px}
+    .ev-lk.rm{color:#B3261E;border-color:#E0B4B0}
     .ev-ck{width:26px;height:26px;border-radius:7px;border:2px solid #CFC9BA;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#fff;background:#fff}
     .on .ev-ck{background:var(--ev-ok);border-color:var(--ev-ok)}
     .ev-hint{font-size:13px;color:#555;text-align:center;margin:9px 0;line-height:1.4}
@@ -2006,7 +2008,7 @@ function App() {
           h("h4", null, "Candidats hors liste"),
           horsListe.map((c) => h("div", { className: "ev-row", key: c.id },
             h("div", { className: "gr" }, h("b", null, c.name || "Sans nom"), h("small", null, h(BeltTag, { id: c.beltId }), nbNotes(c) ? h("span", null, "· " + nbNotes(c) + " note(s)") : null)),
-            h("button", { type: "button", className: "ev-ic", "aria-label": "Retirer " + (c.name || ""), onClick: () => removeDraft(c) }, "✕")))) : null,
+            h("button", { type: "button", className: "ev-lk rm", "aria-label": "Retirer " + (c.name || "") + " de la session", onClick: () => removeDraft(c) }, "✕ Retirer")))) : null,
         (students === null && (stuLoading || !tard)) ? h("div", { className: "ev-empty" }, "Chargement de la liste des élèves…")
           : (students === null || students.length === 0) ? h("div", { className: "ev-empty" }, "La liste des élèves n'est pas disponible (connexion ?).", h("br"), "Vous pouvez ajouter les candidats à la main ci-dessous.",
             h("div", { style: { marginTop: 10 } }, h("button", { type: "button", className: "ev-lk", onClick: loadStudents }, "\u{1F504} Réessayer")))
@@ -2224,8 +2226,10 @@ function App() {
               h("span", { className: "nm" }, (i + 1) + ". " + (c.name || "Sans nom")),
               h("span", { className: "bl" }, h(BeltTag, { id: c.beltId }), h("span", null, "· " + s.filled + " / " + s.allItems + " notés"),
                 c.decision ? h("span", { className: "tag" + (c.decision === "admis" ? " g" : "") }, c.decision === "admis" ? "admis(e) — à valider" : "ajourné(e) — à valider") : null))),
-          h("button", { type: "button", className: "chg", "aria-label": "Changer la ceinture de " + (c.name || ""), onClick: () => setSheet({ t: "belt", cand: c }) }, "Autre", h("br"), "ceinture"));
+          h("button", { type: "button", className: "chg", "aria-label": "Changer la ceinture de " + (c.name || ""), onClick: () => setSheet({ t: "belt", cand: c }) }, "Autre", h("br"), "ceinture"),
+          h("button", { type: "button", className: "chg rm", "aria-label": "Retirer " + (c.name || "") + " de la session", onClick: async () => { const dernier = mine.length <= 1; if ((await removeDraft(c)) && dernier) setSheet(null); } }, "✕", h("br"), "Retirer"));
       }),
+      h("div", { className: "ev-hint", style: { textAlign: "left", margin: "4px 2px 8px" } }, "Touchez un nom pour le noter. « Retirer » enlève le candidat de la session (ses notes sont effacées)."),
       doneList.length ? h("button", { type: "button", className: "ev-menu", style: { marginTop: 6 }, onClick: () => { setSheet(null); go("done", null); } }, "\u{1F3C1} Résultats de la session", h("small", null, doneList.length + " validé" + (doneList.length > 1 ? "s" : ""))) : null);
   } else if (sheet && sheet.t === "menu") {
     const plein = st.size > 700000;
