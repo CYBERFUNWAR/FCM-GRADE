@@ -322,7 +322,7 @@ const BELTS = [
       { id: "bj1", label: "Garde / D\xE9placements", desc: "\xC9quilibre stable, gestion de la distance et mi-distance." },
       { id: "bj2", label: "Coups de poing directs", desc: "Directs avant/arri\xE8re sur corps et face." },
       { id: "bj4", label: "Coup de pied de face", desc: "Ex\xE9cution propre du coup de pied de face (corps et face)." },
-      { id: "bj6", label: "Coup de pied circulaire \u2014 m\xE9diane", desc: "Fouett\xE9 sur ligne m\xE9diane." },
+      { id: "bj6", label: "Coup de pied circulaire \u2014 niveau moyen", desc: "Coup de pied circulaire au niveau moyen (corps)." },
       { id: "bj7", label: "Liaisons 2-3 coups", desc: "Liaisons \xE0 2 coups ma\xEEtris\xE9es, d\xE9but des liaisons \xE0 3 coups." },
       { id: "bj10", label: "Vari\xE9t\xE9 entre les 4 membres", desc: "Commencer \xE0 alterner poings et pieds sur les 4 membres." }
     ],
@@ -331,7 +331,7 @@ const BELTS = [
       {
         id: "bjt1",
         label: "Nommer les techniques de la ceinture blanche-jaune",
-        answer: "Direct avant/arri\xE8re, coup de pied de face, coup de pied circulaire m\xE9diane, parade bloquante, parade chass\xE9e, d\xE9calage lat\xE9ral."
+        answer: "Direct avant/arri\xE8re, coup de pied de face, coup de pied circulaire niveau moyen, d\xE9calage lat\xE9ral."
       },
       {
         id: "bjt2",
@@ -341,13 +341,13 @@ const BELTS = [
       {
         id: "bjt3",
         label: "Distinguer attaque directe / attaque circulaire",
-        answer: "Directe : trajectoire en ligne droite (ex : direct, coup de pied de face). Circulaire : trajectoire en arc (ex : coup de pied circulaire/fouett\xE9)."
+        answer: "Directe : trajectoire en ligne droite (ex : direct, coup de pied de face). Circulaire : trajectoire en arc (ex : coup de pied circulaire)."
       },
       { id: "bjt4", label: "Quels sont les fondamentaux du full contact ?", answer: FOND }
     ],
     physique: []
   },
-  /* ── 2. JAUNE ── 9 critères, sans assaut ────────────────────────────────── */
+  /* ── 2. JAUNE ── 8 critères, sans assaut ────────────────────────────────── */
   {
     id: "jaune",
     name: "CEINTURE JAUNE",
@@ -364,11 +364,10 @@ const BELTS = [
       { id: "j1", label: "Garde / D\xE9placements", desc: "\xC9quilibre en garde. Distance et mi-distance." },
       { id: "j2", label: "Coups de poing directs (avant/arri\xE8re)", desc: "En ligne droite sur corps et face, des deux bras." },
       { id: "j4", label: "Coup de pied de face (avant/arri\xE8re)", desc: "Coup de pied direct sur corps et face, des 2 jambes." },
-      { id: "j7", label: "Coup de pied circulaire \u2014 m\xE9diane", desc: "Fouett\xE9 avant et arri\xE8re sur ligne m\xE9diane." },
+      { id: "j7", label: "Coup de pied circulaire \u2014 niveau moyen", desc: "Jambe avant et jambe arri\xE8re, au niveau moyen (corps)." },
       { id: "j9", label: "Liaisons 3 coups", desc: "Poing/pied et pied/poing avec les 4 membres." },
       { id: "j10", label: "Esquives avec d\xE9placement", desc: "Sur attaques directes et circulaires, en se d\xE9pla\xE7ant." },
       { id: "j11", label: "D\xE9calages lat\xE9raux", desc: "D\xE9placements lat\xE9raux en restant en garde." },
-      { id: "j12", label: "Ripostes (2 coups)", desc: "Ripostes encha\xEEn\xE9es sur attaques directes ou circulaires." },
       { id: "j13", label: "Vari\xE9t\xE9 des 4 membres", desc: "Varier les techniques directes sur les 4 membres." }
     ],
     assaut: [],
@@ -376,12 +375,12 @@ const BELTS = [
       {
         id: "jt1",
         label: "D\xE9finir les techniques de la ceinture jaune",
-        answer: "Coup de pied circulaire m\xE9diane (fouett\xE9 ligne m\xE9diane). Liaisons : encha\xEEnements de plusieurs coups. Esquives avec d\xE9placement : \xE9viter une attaque en se d\xE9pla\xE7ant. D\xE9calage lat\xE9ral : d\xE9placement de c\xF4t\xE9 en garde. Riposte : contre-attaque apr\xE8s d\xE9fense."
+        answer: "Coup de pied circulaire niveau moyen : trajectoire en arc, au niveau du corps. Liaisons : encha\xEEnements de plusieurs coups. Esquives avec d\xE9placement : \xE9viter une attaque en se d\xE9pla\xE7ant. D\xE9calage lat\xE9ral : d\xE9placement de c\xF4t\xE9 en garde."
       },
       {
         id: "jt2",
         label: "Distinguer attaque directe / circulaire",
-        answer: "Directe : ligne droite (direct, pied de face). Circulaire : arc (fouett\xE9 m\xE9dian)."
+        answer: "Directe : ligne droite (direct, pied de face). Circulaire : arc (coup de pied circulaire niveau moyen)."
       },
       {
         id: "jt3",
@@ -418,8 +417,8 @@ const BELTS = [
       },
       {
         id: "jo3",
-        label: "Coups de pied circulaires \u2014 m\xE9diane + haute",
-        desc: "Fouett\xE9 m\xE9dian consolid\xE9. Introduction du fouett\xE9 ligne haute."
+        label: "Coups de pied circulaires \u2014 niveau moyen + niveau haut",
+        desc: "Circulaire niveau moyen consolid\xE9. Introduction du circulaire niveau haut (visage)."
       },
       {
         id: "jo4",
@@ -443,8 +442,8 @@ const BELTS = [
       },
       {
         id: "jo8",
-        label: "Riposte simple apr\xE8s parade",
-        desc: "Parer puis riposter avec 1 coup. Introduction \xE9galement de la riposte \xE0 2 coups."
+        label: "Riposte simple (1 coup)",
+        desc: "Riposter avec 1 coup apr\xE8s avoir esquiv\xE9 une attaque."
       },
       {
         id: "jo9",
@@ -462,18 +461,14 @@ const BELTS = [
       {
         id: "jot1",
         label: "Lexique complet des ceintures blanche-jaune et jaune",
-        answer: "Directs, coup de pied de face, fouett\xE9 m\xE9dian, parades (bloquante, chass\xE9e), d\xE9calage lat\xE9ral, esquives avec d\xE9placement, ripostes 2 coups."
+        answer: "Directs, coup de pied de face, coup de pied circulaire niveau moyen, d\xE9calage lat\xE9ral, esquives avec d\xE9placement."
       },
       {
         id: "jot2",
         label: "Les 3 distances de combat",
         answer: "Longue distance : coups de pied de face/c\xF4t\xE9/circulaire. Mi-distance : coups de poing longs + coups de pied courts. Courte distance : uppercuts, crochets courts."
       },
-      {
-        id: "jot3",
-        label: "R\xE8gles de s\xE9curit\xE9 en assaut",
-        answer: "Protections obligatoires port\xE9es, contr\xF4le des coups obligatoire (pas de KO en assaut), arr\xEAt imm\xE9diat sur appel arbitre, interdit : nuque, arri\xE8re t\xEAte, zones basses."
-      },
+      { id: "jot5", label: "Nommer et d\xE9finir les parades", answer: "Parade bloquante : arr\xEAter le coup adverse (gant, avant-bras, tibia). Parade chass\xE9e : d\xE9vier le coup adverse hors de sa trajectoire." },
       { id: "jot4", label: "Quels sont les fondamentaux du full contact ?", answer: FOND }
     ],
     physique: []
@@ -495,15 +490,14 @@ const BELTS = [
       { id: "o1", label: "Garde / Changements de rythme", desc: "Varier le rythme. Approche de la courte distance." },
       { id: "o2", label: "Coups de poing \u2014 tous types ma\xEEtris\xE9s", desc: "Directs, crochets, uppercuts sur les 2 membres." },
       { id: "o3", label: "Coup de pied de face / c\xF4t\xE9 (consolidation)", desc: "Ex\xE9cution propre et puissante sur les 2 jambes." },
-      { id: "o4", label: "Coups de pied circulaires (consolidation)", desc: "Fouett\xE9 sur toutes les lignes (m\xE9diane + haute)." },
+      { id: "o4", label: "Coups de pied circulaires (consolidation)", desc: "Circulaire aux deux niveaux (moyen + haut)." },
       { id: "o5", label: "Balayage du pied", desc: "Balayage simple contr\xF4l\xE9." },
       { id: "o6", label: "Liaisons 4 coups", desc: "Encha\xEEnements poing/pied, pied/poing avec les 4 membres." },
       { id: "o7", label: "Esquives / Parades sur 2 coups adverses", desc: "Parer et esquiver des attaques encha\xEEn\xE9es \xE0 2 coups." },
       { id: "o8", label: "D\xE9calages d\xE9fensifs + d\xE9but offensifs", desc: "D\xE9calages d\xE9fensifs consolid\xE9s, premiers d\xE9calages offensifs." },
       { id: "o9", label: "Ripostes (2 coups)", desc: "Riposte encha\xEEn\xE9e sur attaque adverse." },
       { id: "o10", label: "Contre-attaques simples", desc: "Contre-attaque sur une attaque simple adverse." },
-      { id: "o11", label: "Pr\xE9cision sur toutes les lignes", desc: "Toucher de fa\xE7on contr\xF4l\xE9e sur toutes les lignes." },
-      { id: "o12", label: "Introduction techniques tourn\xE9es / saut\xE9es", desc: "Premier contact avec les techniques avanc\xE9es de jambes." }
+      { id: "o11", label: "Pr\xE9cision sur tous les niveaux", desc: "Toucher de fa\xE7on contr\xF4l\xE9e au niveau moyen et au niveau haut." },
     ],
     assaut: [
       { id: "oa1", label: "Contr\xF4le des coups" },
@@ -524,11 +518,7 @@ const BELTS = [
         label: "R\xE8gles de s\xE9curit\xE9 en assaut",
         answer: "Protections obligatoires, contr\xF4le obligatoire, arr\xEAt sur appel arbitre, zones interdites (nuque, arri\xE8re t\xEAte, zones basses)."
       },
-      {
-        id: "ot3",
-        label: "Les 3 distances de combat",
-        answer: "Longue distance : coups de pied. Mi-distance : poings longs + pieds courts. Courte distance : uppercuts, crochets courts."
-      },
+      { id: "ot5", label: "Diff\xE9rence entre riposte et contre-attaque", answer: "Riposte : attaquer juste apr\xE8s avoir d\xE9fendu (parade ou esquive). Contre-attaque : attaquer pendant l'attaque adverse." },
       { id: "ot4", label: "Quels sont les fondamentaux du full contact ?", answer: FOND }
     ],
     physique: []
@@ -551,7 +541,7 @@ const BELTS = [
       { id: "ov2", label: "Shadow d\xE9fensif (1 round \xD7 2 min)", desc: "Shadow \xE0 dominante d\xE9fensive." },
       { id: "ov3", label: "Sac \u2014 technique sans puissance (1 round)", desc: "Travail technique contr\xF4l\xE9." },
       { id: "ov4", label: "Coups de poing encha\xEEn\xE9s \u2014 tous types", desc: "Ma\xEEtrise compl\xE8te de tous les encha\xEEnements de poings." },
-      { id: "ov5", label: "Coups de pied de base consolid\xE9s", desc: "Face, c\xF4t\xE9, retombant + fouett\xE9 m\xE9dian/haute + balayage." },
+      { id: "ov5", label: "Coups de pied de base consolid\xE9s", desc: "Face, c\xF4t\xE9, retombant + circulaire niveau moyen/haut." },
       { id: "ov6", label: "Balayage du pied consolid\xE9", desc: "Balayage avec contr\xF4le et efficacit\xE9." },
       { id: "ov7", label: "Liaisons 4 coups ma\xEEtris\xE9es", desc: "Fluidit\xE9 des encha\xEEnements \xE0 4 coups." },
       { id: "ov8", label: "Esquives / Parades sur 2-3 coups", desc: "Parer et esquiver sur attaques encha\xEEn\xE9es." },
@@ -584,11 +574,7 @@ const BELTS = [
       },
       { id: "ovt4", label: "Quels sont les fondamentaux du full contact ?", answer: FOND }
     ],
-    physique: [
-      "Corde \xE0 sauter (1 min 30 sans interruption)",
-      "Shadow d\xE9fensif (1 round \xD7 2 min)",
-      "Travail au sac technique (1 round)"
-    ]
+    physique: []
   },
   /* ── 6. VERTE ── assaut conservé ───────────────────────────────────────── */
   {
@@ -609,7 +595,7 @@ const BELTS = [
       { id: "v3", label: "Sac sans puissance (2 rounds)", desc: "Travail technique contr\xF4l\xE9." },
       { id: "v4", label: "Garde / Changements de rythme", desc: "Varier le rythme. Boxer \xE0 courte distance." },
       { id: "v5", label: "Coups de poing encha\xEEn\xE9s \u2014 tous types", desc: "Encha\xEEner tous les types de coups de poing." },
-      { id: "v6", label: "Coups de pied de base + balayage", desc: "Face, c\xF4t\xE9, retombant, fouett\xE9 m\xE9dian/haute, balayage." },
+      { id: "v6", label: "Coups de pied de base + balayage", desc: "Face, c\xF4t\xE9, retombant, circulaire niveau moyen/haut, balayage." },
       { id: "v7", label: "Liaisons 4 coups", desc: "Poing/pied et pied/poing avec les 4 membres." },
       { id: "v8", label: "Esquives / Parades sur 2-3 coups adverses", desc: "Parer et esquiver sur attaques encha\xEEn\xE9es." },
       { id: "v9", label: "D\xE9calages offensifs et d\xE9fensifs", desc: "D\xE9calages dans les deux sens." },
@@ -617,7 +603,7 @@ const BELTS = [
       { id: "v11", label: "Contre-attaques sur 2 coups", desc: "Contre-attaque sur attaque adverse de 2 coups." },
       { id: "v12", label: "Feintes (coups, corps, cibles)", desc: "Conna\xEEtre et utiliser les feintes." },
       { id: "v13", label: "Gestion des cordes / limites", desc: "Surprendre l'adversaire en jouant les limites." },
-      { id: "v14", label: "Pr\xE9cision toutes lignes + intro tourn\xE9s/saut\xE9s", desc: "Toucher pr\xE9cis. Introduction aux techniques avanc\xE9es." }
+      { id: "v14", label: "Pr\xE9cision tous niveaux + intro tourn\xE9s/saut\xE9s", desc: "Toucher pr\xE9cis. Introduction aux techniques avanc\xE9es." }
     ],
     assaut: [
       { id: "va1", label: "Contr\xF4le des coups" },
@@ -645,11 +631,7 @@ const BELTS = [
       },
       { id: "vt4", label: "Quels sont les fondamentaux du full contact ?", answer: FOND }
     ],
-    physique: [
-      "Corde \xE0 sauter (2 min sans interruption)",
-      "Shadow d\xE9fensif (2 rounds \xD7 2 min)",
-      "Travail au sac technique (2 rounds)"
-    ]
+    physique: []
   },
   /* ── 7. VERTE-BLEUE ── INTRODUCTION CHASSÉ + REVERS ─────────────────────── */
   {
@@ -671,7 +653,7 @@ const BELTS = [
       { id: "vb4", label: "Adaptation de la garde selon l'adversaire", desc: "Modifier la garde en cours d'assaut." },
       { id: "vb5", label: "Gestion de 2 distances dans un encha\xEEnement", desc: "Boxer sur 2 distances diff\xE9rentes dans un m\xEAme encha\xEEnement." },
       { id: "vb6", label: "Combinaisons de poings pendant l'attaque adverse", desc: "Encha\xEEner plusieurs poings lors d'une entr\xE9e." },
-      { id: "vb7", label: "Introduction techniques tourn\xE9es / saut\xE9es", desc: "Ex\xE9cuter proprement 1 ou 2 techniques avanc\xE9es." },
+      { id: "vb7", label: "Techniques tourn\xE9es / saut\xE9es (1 ou 2)", desc: "Ex\xE9cuter proprement 1 ou 2 techniques avanc\xE9es." },
       { id: "vb8", label: "Combinaison parade + esquive", desc: "Encha\xEEner une parade et une esquive dans le m\xEAme mouvement." },
       { id: "vb9", label: "D\xE9bordements d\xE9fensifs", desc: "Utiliser les d\xE9bordements pour \xE9viter les attaques." },
       { id: "vb10", label: "Introduction coups d'arr\xEAt", desc: "Stopper l'adversaire dans son initiative." },
@@ -699,16 +681,12 @@ const BELTS = [
       },
       {
         id: "vbt3",
-        label: "Syst\xE8me de jugement \u2014 crit\xE8res de points",
-        answer: "Point accord\xE9 pour un coup contr\xF4l\xE9, technique, port\xE9 sur cible autoris\xE9e avec efficacit\xE9. 3 juges ind\xE9pendants. Avantage possible si \xE9galit\xE9."
+        label: "Qu'est-ce qui fait marquer un point ?",
+        answer: "Un coup contr\xF4l\xE9, technique, port\xE9 avec efficacit\xE9 sur une cible autoris\xE9e."
       },
       { id: "vbt4", label: "Quels sont les fondamentaux du full contact ?", answer: FOND }
     ],
-    physique: [
-      "Corde avec changements de rythme (2 min 30)",
-      "Shadow offensif (2 rounds \xD7 2 min)",
-      "Sac \u2014 mont\xE9e en vitesse (2 rounds)"
-    ]
+    physique: []
   },
   /* ── 8. BLEUE ──────────────────────────────────────────────────────────── */
   {
@@ -756,8 +734,8 @@ const BELTS = [
       },
       {
         id: "blt2",
-        label: "Syst\xE8me de jugement \u2014 crit\xE8res de points",
-        answer: "3 juges ind\xE9pendants. Crit\xE8res : efficacit\xE9 technique, contr\xF4le, cible atteinte autoris\xE9e, d\xE9s\xE9quilibre de l'adversaire touch\xE9. Majorit\xE9 de 2/3 juges."
+        label: "Comment les juges rendent-ils la d\xE9cision ?",
+        answer: "3 juges ind\xE9pendants. Ils jugent l'efficacit\xE9 technique, le contr\xF4le, les cibles autoris\xE9es atteintes et le d\xE9s\xE9quilibre de l'adversaire touch\xE9. D\xE9cision \xE0 la majorit\xE9 (2 juges sur 3) ; avantage possible en cas d'\xE9galit\xE9."
       },
       {
         id: "blt3",
@@ -766,12 +744,7 @@ const BELTS = [
       },
       { id: "blt4", label: "Quels sont les fondamentaux du full contact ?", answer: FOND }
     ],
-    physique: [
-      "Corde avec changements de rythme (3 min)",
-      "Shadow offensif (3 rounds \xD7 2 min)",
-      "Sac haute vitesse (3 rounds)",
-      "3 rounds assaut en conditions r\xE9elles (2 min / 1 min repos)"
-    ]
+    physique: [null, null, null, "3 rounds assaut en conditions r\xE9elles (2 min / 1 min repos)"]
   },
   /* ── 9. BLEUE-MARRON ───────────────────────────────────────────────────── */
   {
@@ -824,12 +797,7 @@ const BELTS = [
       },
       { id: "bmt4", label: "Quels sont les fondamentaux du full contact ?", answer: FOND }
     ],
-    physique: [
-      "Corde avec variations (3 min)",
-      "Shadow \u2014 techniques saut\xE9es / tourn\xE9es encha\xEEn\xE9es (3 rounds)",
-      "Sac haute vitesse + tournantes (3 rounds)",
-      "3 rounds combat en conditions r\xE9elles (2 min / 1 min repos)"
-    ]
+    physique: [null, null, null, "3 rounds combat en conditions r\xE9elles (2 min / 1 min repos)"]
   },
   /* ── 10. MARRON ────────────────────────────────────────────────────────── */
   {
@@ -886,12 +854,7 @@ const BELTS = [
       },
       { id: "mt4", label: "Quels sont les fondamentaux du full contact ?", answer: FOND }
     ],
-    physique: [
-      "Corde avec variations (3 min)",
-      "Shadow complet : saut\xE9es / tourn\xE9es encha\xEEn\xE9es (3 rounds)",
-      "Sac haute vitesse + techniques complexes (3 rounds)",
-      "3 rounds combat en conditions r\xE9elles (2 min / 1 min repos)"
-    ]
+    physique: [null, null, null, "3 rounds combat en conditions r\xE9elles (2 min / 1 min repos)"]
   }
 ];
 const SCORE_LABELS = ["Non acquis", "En cours", "Acquis", "Ma\xEEtris\xE9"];
@@ -993,7 +956,38 @@ function mapBeltNameToId(txt) {
   if (s.indexOf("blanche") >= 0) return "blanche-jaune";
   return null;
 }
-function makeCandidate({ name = "", beltId = "blanche-jaune", suiviId = "", suiviCol = "" } = {}) {
+// Libellés EXACTS de la liste « Ceinture » de l'app de suivi (espace, tiret demi-cadratin, espace).
+// Un libellé différent n'est pas reconnu par la fiche de suivi, qui finit par effacer la ceinture.
+const SUIVI_BELT_LABELS = {
+  "blanche-jaune": "Blanche \u2013 Jaune",
+  "jaune": "Jaune",
+  "jaune-orange": "Jaune \u2013 Orange",
+  "orange": "Orange",
+  "orange-verte": "Orange \u2013 Verte",
+  "verte": "Verte",
+  "verte-bleue": "Verte \u2013 Bleue",
+  "bleue": "Bleue",
+  "bleue-marron": "Bleue \u2013 Marron",
+  "marron": "Marron"
+};
+// Rang de la ceinture inscrite sur la fiche de suivi : -2 inconnue, -1 blanche, 0..9 = position dans BELTS, 99 au-delà de la marron
+function suiviBeltRank(txt) {
+  var t = String(txt || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  if (!t) return -2;
+  if (t.indexOf("noire") >= 0 || /\bdan\b/.test(t)) return 99;
+  var id = mapBeltNameToId(txt);
+  if (!id) return -2;
+  if (id === "blanche-jaune" && t.indexOf("jaune") < 0) return -1;
+  return BELTS.findIndex(function(b){ return b.id === id; });
+}
+// Grille proposée à l'import : la ceinture SUIVANTE (celle que l'élève présente), pas celle qu'il porte déjà
+function nextBeltIdFor(txt) {
+  var r = suiviBeltRank(txt);
+  if (r === -2 || r === -1) return "blanche-jaune";
+  if (r >= BELTS.length - 1) return BELTS[BELTS.length - 1].id;   // marron et au-delà : pas de grille supérieure
+  return BELTS[r + 1].id;
+}
+function makeCandidate({ name = "", beltId = "blanche-jaune", suiviId = "", suiviCol = "", suiviCeinture = "" } = {}) {
   return {
     id: uid(),
     name,
@@ -1006,6 +1000,7 @@ function makeCandidate({ name = "", beltId = "blanche-jaune", suiviId = "", suiv
     examDate: "",
     suiviId: suiviId,
     suiviCol: suiviCol,
+    suiviCeinture: suiviCeinture,   // ceinture inscrite sur la fiche au moment de l'import
     decision: null,
     decisionManual: false,
     status: "draft",
@@ -1152,10 +1147,10 @@ function buildPrintHTML(belt, candidate) {
         </tr>`).join("")}
       </tbody>
     </table>`;
-  const physiqueSection = belt.physique.length === 0 ? "" : `
+  const physiqueSection = !belt.physique.some(Boolean) ? "" : `
     <h3 style="margin:14px 0 4px;font-size:11px;background:#2A2A2A;color:white;padding:5px 10px;border-radius:4px;letter-spacing:.4px">\u{1F3C3} \xC9PREUVES PHYSIQUES</h3>
     <table style="width:100%;border-collapse:collapse;font-size:10.5px;margin-bottom:4px">
-      <tbody>${belt.physique.map((p, i) => `
+      <tbody>${belt.physique.map((p, i) => !p ? "" : `
         <tr style="background:${i % 2 === 0 ? "white" : "#fafafa"}">
           <td style="padding:5px 8px;border-bottom:1px solid #eee;width:70%">${p}</td>
           <td style="padding:5px 8px;text-align:center;font-weight:700;color:${physDone[i] ? "#15803d" : "#bbb"};border-bottom:1px solid #eee">
@@ -1427,15 +1422,16 @@ function CheckItem({ label, done, onToggle }) {
     transition: "all .15s"
   } }, done && /* @__PURE__ */ React.createElement("span", { style: { color: "white", fontSize: 15, fontWeight: 900 } }, "\u2713")), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 13.5, color: done ? "#365314" : "#3F3F3F", flex: 1 } }, label));
 }
-function FloatingScore({ stats }) { const [hidden, setHidden] = useState(false); useEffect(() => { const el = document.getElementById("score-summary-block"); if (!el || !("IntersectionObserver" in window)) return; const obs = new IntersectionObserver( (entries) => { setHidden(entries[0].isIntersecting); }, { threshold: 0.15 } ); obs.observe(el); return () => obs.disconnect(); }, [stats]); if (!stats) return null; const { total, max, pct, belt } = stats; const thr = belt.threshold; const admitted = pct >= thr; const borderline = pct >= thr - 8 && pct < thr; const col = admitted ? "#16A34A" : borderline ? "#EA580C" : "#DC2626"; const stateTxt = admitted ? "ADMIS" : borderline ? "LIMITE" : "INSUFFISANT"; return React.createElement("div", { style: { position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 9000, display: "flex", alignItems: "center", gap: 12, padding: "10px 16px calc(10px + env(safe-area-inset-bottom))", background: "rgba(31,31,31,.96)", backdropFilter: "blur(6px)", borderTop: "2px solid " + col, boxShadow: "0 -4px 16px rgba(0,0,0,.25)", transform: hidden ? "translateY(110%)" : "translateY(0)", opacity: hidden ? 0 : 1, transition: "transform .35s ease, opacity .3s ease", pointerEvents: hidden ? "none" : "auto" } }, React.createElement("div", { style: { display: "flex", flexDirection: "column", lineHeight: 1.1 } }, React.createElement("span", { style: { fontSize: 9, color: "rgba(255,255,255,.55)", textTransform: "uppercase", letterSpacing: 1, fontWeight: 700 } }, "Score global"), React.createElement("span", { style: { fontSize: 13, color: "white", fontWeight: 600, marginTop: 2 } }, total + "/" + max + " pts") ), React.createElement("div", { style: { flex: 1, height: 8, background: "rgba(255,255,255,.15)", borderRadius: 5, overflow: "hidden", position: "relative" } }, React.createElement("div", { style: { position: "absolute", left: thr + "%", top: 0, bottom: 0, width: 2, background: "rgba(255,255,255,.7)", zIndex: 2 } }), React.createElement("div", { style: { height: "100%", width: Math.min(100, pct) + "%", background: col, borderRadius: 5, transition: "width .4s ease" } }) ), React.createElement("div", { style: { display: "flex", flexDirection: "column", alignItems: "flex-end", lineHeight: 1.1, flexShrink: 0 } }, React.createElement("span", { style: { fontSize: 22, fontWeight: 900, color: col, fontFamily: "'Bricolage Grotesque',sans-serif" } }, pct + "%"), React.createElement("span", { style: { fontSize: 9, color: col, fontWeight: 800, letterSpacing: 0.5 } }, stateTxt + " \u00b7 seuil " + thr + "%") ) ); }
+function FloatingScore({ stats }) { const [hidden, setHidden] = useState(false); useEffect(() => { const el = document.getElementById("score-summary-block"); if (!el || !("IntersectionObserver" in window)) return; const obs = new IntersectionObserver( (entries) => { setHidden(entries[0].isIntersecting); }, { threshold: 0.15 } ); obs.observe(el); return () => obs.disconnect(); }, [stats]); if (!stats) return null; const { total, max, pct, belt } = stats; const thr = belt.threshold; const incomplet = stats.filled < stats.allItems; const admitted = pct >= thr; const borderline = pct >= thr - 8 && pct < thr; const col = incomplet ? "#9CA3AF" : admitted ? "#16A34A" : borderline ? "#EA580C" : "#DC2626"; const stateTxt = admitted ? "ADMIS" : borderline ? "LIMITE" : "INSUFFISANT"; return React.createElement("div", { style: { position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 9000, display: "flex", alignItems: "center", gap: 12, padding: "10px 16px calc(10px + env(safe-area-inset-bottom))", background: "rgba(31,31,31,.96)", backdropFilter: "blur(6px)", borderTop: "2px solid " + col, boxShadow: "0 -4px 16px rgba(0,0,0,.25)", transform: hidden ? "translateY(110%)" : "translateY(0)", opacity: hidden ? 0 : 1, transition: "transform .35s ease, opacity .3s ease", pointerEvents: hidden ? "none" : "auto" } }, React.createElement("div", { style: { display: "flex", flexDirection: "column", lineHeight: 1.1 } }, React.createElement("span", { style: { fontSize: 9, color: "rgba(255,255,255,.55)", textTransform: "uppercase", letterSpacing: 1, fontWeight: 700 } }, incomplet ? "Score provisoire" : "Score global"), React.createElement("span", { style: { fontSize: 13, color: "white", fontWeight: 600, marginTop: 2 } }, total + "/" + max + " pts") ), React.createElement("div", { style: { flex: 1, height: 8, background: "rgba(255,255,255,.15)", borderRadius: 5, overflow: "hidden", position: "relative" } }, incomplet ? null : React.createElement("div", { style: { position: "absolute", left: thr + "%", top: 0, bottom: 0, width: 2, background: "rgba(255,255,255,.7)", zIndex: 2 } }), React.createElement("div", { style: { height: "100%", width: (incomplet ? Math.round(stats.filled / Math.max(1, stats.allItems) * 100) : Math.min(100, pct)) + "%", background: col, borderRadius: 5, transition: "width .4s ease" } }) ), React.createElement("div", { style: { display: "flex", flexDirection: "column", alignItems: "flex-end", lineHeight: 1.1, flexShrink: 0 } }, React.createElement("span", { style: { fontSize: 22, fontWeight: 900, color: col, fontFamily: "'Bricolage Grotesque',sans-serif" } }, incomplet ? stats.filled + "/" + stats.allItems : pct + "%"), React.createElement("span", { style: { fontSize: 9, color: col, fontWeight: 800, letterSpacing: 0.5 } }, incomplet ? "CRIT\u00c8RES NOT\u00c9S \u00b7 seuil " + thr + "%" : stateTxt + " \u00b7 seuil " + thr + "%") ) ); }
 function ScoreSummary({ stats }) {
   if (!stats) return null;
   const { belt, tech, ass, th, total, max, pct } = stats;
   const thr = belt.threshold;
-  const admitted = pct >= thr;
-  const borderline = pct >= thr - 8 && pct < thr;
-  const stateColor = admitted ? "#15803D" : borderline ? "#C2410C" : "#B91C1C";
-  const stateBg = admitted ? "#DCFCE7" : borderline ? "#FFEDD5" : "#FEE2E2";
+  const incomplet = stats.filled < stats.allItems;   // pas de verdict tant que tout n'est pas noté
+  const admitted = !incomplet && pct >= thr;
+  const borderline = !incomplet && pct >= thr - 8 && pct < thr;
+  const stateColor = incomplet ? "#4B5563" : admitted ? "#15803D" : borderline ? "#C2410C" : "#B91C1C";
+  const stateBg = incomplet ? "#F3F4F6" : admitted ? "#DCFCE7" : borderline ? "#FFEDD5" : "#FEE2E2";
   const cards = [
     ["Technique", tech, belt.criteria.length],
     ...belt.assaut.length > 0 ? [["Assaut", ass, belt.assaut.length]] : [],
@@ -1448,13 +1444,13 @@ function ScoreSummary({ stats }) {
     borderRadius: 20,
     padding: "3px 11px",
     fontWeight: 700
-  } }, "Seuil ", thr, "% ", belt.half ? "(demi)" : "(plein)")), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 } }, cards.map(([label, d, totalItems]) => /* @__PURE__ */ React.createElement("div", { key: label, style: { background: "white", border: "1px solid #EDEDE5", borderTop: "3px solid #D4CDBA", borderRadius: 8, padding: "9px 12px", flex: 1, minWidth: 90, boxShadow: "0 1px 2px rgba(0,0,0,.03)" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 10.5, color: "#737373", marginBottom: 3, textTransform: "uppercase", letterSpacing: 0.6, fontWeight: 600 } }, label), /* @__PURE__ */ React.createElement("div", { style: { fontWeight: 800, fontSize: 17, color: "#1F1F1F", fontFamily: "'Bricolage Grotesque',sans-serif" } }, d.score, "/", d.max), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 10, color: "#A3A3A3", marginTop: 1 } }, d.count, "/", totalItems, " \xE9valu\xE9s")))), /* @__PURE__ */ React.createElement("div", { style: { marginBottom: 8 } }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", justifyContent: "space-between", marginBottom: 6 } }, /* @__PURE__ */ React.createElement("span", { style: { fontSize: 12.5, color: "#525252", fontWeight: 600 } }, "Score global : ", total, "/", max), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 14, fontWeight: 800, color: stateColor, fontFamily: "'Bricolage Grotesque',sans-serif" } }, pct, "% ", admitted ? "\u2713" : borderline ? "\u26A0" : "\u2717")), /* @__PURE__ */ React.createElement("div", { style: { position: "relative", height: 16, background: "#EDEDE5", borderRadius: 8, overflow: "visible" } }, /* @__PURE__ */ React.createElement("div", { style: {
+  } }, "Seuil ", thr, "% ", belt.half ? "(demi)" : "(plein)")), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 } }, cards.map(([label, d, totalItems]) => /* @__PURE__ */ React.createElement("div", { key: label, style: { background: "white", border: "1px solid #EDEDE5", borderTop: "3px solid #D4CDBA", borderRadius: 8, padding: "9px 12px", flex: 1, minWidth: 90, boxShadow: "0 1px 2px rgba(0,0,0,.03)" } }, /* @__PURE__ */ React.createElement("div", { style: { fontSize: 10.5, color: "#737373", marginBottom: 3, textTransform: "uppercase", letterSpacing: 0.6, fontWeight: 600 } }, label), /* @__PURE__ */ React.createElement("div", { style: { fontWeight: 800, fontSize: 17, color: "#1F1F1F", fontFamily: "'Bricolage Grotesque',sans-serif" } }, d.score, "/", d.max), /* @__PURE__ */ React.createElement("div", { style: { fontSize: 10, color: "#A3A3A3", marginTop: 1 } }, d.count, "/", totalItems, " \xE9valu\xE9s")))), /* @__PURE__ */ React.createElement("div", { style: { marginBottom: 8 } }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", justifyContent: "space-between", marginBottom: 6 } }, /* @__PURE__ */ React.createElement("span", { style: { fontSize: 12.5, color: "#525252", fontWeight: 600 } }, incomplet ? "Score provisoire : " : "Score global : ", total, "/", max), /* @__PURE__ */ React.createElement("span", { style: { fontSize: 14, fontWeight: 800, color: stateColor, fontFamily: "'Bricolage Grotesque',sans-serif" } }, pct, "% ", incomplet ? "\u23F3" : admitted ? "\u2713" : borderline ? "\u26A0" : "\u2717")), /* @__PURE__ */ React.createElement("div", { style: { position: "relative", height: 16, background: "#EDEDE5", borderRadius: 8, overflow: "visible" } }, /* @__PURE__ */ React.createElement("div", { style: {
     height: "100%",
     width: `${Math.min(pct, 100)}%`,
-    background: admitted ? "linear-gradient(90deg,#22C55E,#15803D)" : borderline ? "linear-gradient(90deg,#FBBF24,#C2410C)" : "linear-gradient(90deg,#F87171,#B91C1C)",
+    background: incomplet ? "#9CA3AF" : admitted ? "linear-gradient(90deg,#22C55E,#15803D)" : borderline ? "linear-gradient(90deg,#FBBF24,#C2410C)" : "linear-gradient(90deg,#F87171,#B91C1C)",
     transition: "width .4s",
     borderRadius: 8
-  } }), /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", top: -3, left: `${thr}%`, width: 2, height: 22, background: "#262626", borderRadius: 1 } }), /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", top: -19, left: `${thr}%`, transform: "translateX(-50%)", fontSize: 9, color: "#262626", fontWeight: 800, whiteSpace: "nowrap" } }, thr, "%"))), /* @__PURE__ */ React.createElement("div", { style: { marginTop: 14, padding: "10px 14px", background: stateBg, borderRadius: 7, fontSize: 12.5, fontWeight: 700, color: stateColor, textAlign: "center", letterSpacing: 0.2 } }, admitted ? `\u2705 Niveau requis atteint (\u2265 ${thr}%)` : borderline ? `\u26A0\uFE0F Limite \u2014 proche du seuil de ${thr}%` : `\u274C Niveau insuffisant (< ${thr}%)`));
+  } }), /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", top: -3, left: `${thr}%`, width: 2, height: 22, background: "#262626", borderRadius: 1 } }), /* @__PURE__ */ React.createElement("div", { style: { position: "absolute", top: -19, left: `${thr}%`, transform: "translateX(-50%)", fontSize: 9, color: "#262626", fontWeight: 800, whiteSpace: "nowrap" } }, thr, "%"))), /* @__PURE__ */ React.createElement("div", { style: { marginTop: 14, padding: "10px 14px", background: stateBg, borderRadius: 7, fontSize: 12.5, fontWeight: 700, color: stateColor, textAlign: "center", letterSpacing: 0.2 } }, incomplet ? `\u23F3 Grille incompl\u00e8te \u2014 ${stats.filled} crit\u00e8re(s) not\u00e9(s) sur ${stats.allItems}` : admitted ? `\u2705 Niveau requis atteint (\u2265 ${thr}%)` : borderline ? `\u26A0\uFE0F Limite \u2014 proche du seuil de ${thr}%` : `\u274C Niveau insuffisant (< ${thr}%)`));
 }
 function CandidateQuickBar({ candidates, activeId, onSelect, onAdd, onImport, onRename, onDelete, onReorder, activeBelt, isLightBelt: isLightBelt2 }) {
   const [open, setOpen] = useState(false);
@@ -1734,7 +1730,8 @@ function ImportModal({ open, list, loading, search, onSearch, onPick, onClose })
                           React.createElement("span", { style: { width: 30, height: 30, borderRadius: 8, background: "#F5F5F0", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, flexShrink: 0 } }, badge || "\u{1F94B}"),
                           React.createElement("div", { style: { flex: 1, minWidth: 0 } },
                             React.createElement("div", { style: { fontWeight: 700, fontSize: 14 } }, ((s.prenom||"") + " " + (s.nom||"")).trim() || "Sans nom"),
-                            React.createElement("div", { style: { fontSize: 11, color: "#888" } }, s.groupe, s.ceinture ? " \u00b7 " + s.ceinture : "", !mapped && s.ceinture ? " (ceinture \u00e0 choisir)" : "")
+                            React.createElement("div", { style: { fontSize: 11, color: "#888" } }, s.groupe, s.ceinture ? " \u00b7 " + s.ceinture : "", !mapped && s.ceinture ? " (ceinture \u00e0 choisir)" : ""),
+                            React.createElement("div", { style: { fontSize: 11.5, color: "#1F1F1F", fontWeight: 700, marginTop: 1 } }, suiviBeltRank(s.ceinture) >= BELTS.length - 1 ? "\u2192 d\u00e9j\u00e0 au-del\u00e0 des grilles (la plus haute : Marron)" : "\u2192 pr\u00e9sente : " + (SUIVI_BELT_LABELS[nextBeltIdFor(s.ceinture)] || ""))
                           ),
                           React.createElement("span", { style: { color: "#1F5FA8", fontSize: 18, flexShrink: 0 } }, "+")
                         );
@@ -1993,7 +1990,9 @@ function App() {
       if (!c.decisionManual) {
         const tmp = { ...c, scores: next };
         const st = candidateStats(tmp);
-        if (st && st.filled > 0) {
+        // Décision proposée seulement quand TOUS les critères sont notés
+        // (un seul critère « Maîtrisé » donnait 100 % → « admis »)
+        if (st && st.filled === st.allItems && st.allItems > 0) {
           patch.decision = st.pct >= st.belt.threshold ? "admis" : "ajourne";
         } else {
           patch.decision = null;
@@ -2040,8 +2039,8 @@ function App() {
   };
   const importStudent = (stu) => {
     const fullName = ((stu.prenom || "") + " " + (stu.nom || "")).trim();
-    const mapped = mapBeltNameToId(stu.ceinture) || "blanche-jaune";
-    const c = makeCandidate({ name: fullName, beltId: mapped, suiviId: stu._id || "", suiviCol: stu._col || "" });
+    const mapped = nextBeltIdFor(stu.ceinture);
+    const c = makeCandidate({ name: fullName, beltId: mapped, suiviId: stu._id || "", suiviCol: stu._col || "", suiviCeinture: stu.ceinture || "" });
     setCandidates((prev) => [...prev, c]);
     setActiveId(c.id);
     setImportOpen(false);
@@ -2075,21 +2074,7 @@ function App() {
       return next;
     });
   };
-  const beltLabelForSuivi = (beltId) => {
-    const map = {
-      "blanche-jaune": "Blanche-Jaune",
-      "jaune": "Jaune",
-      "jaune-orange": "Jaune-Orange",
-      "orange": "Orange",
-      "orange-verte": "Orange-Verte",
-      "verte": "Verte",
-      "verte-bleue": "Verte-Bleue",
-      "bleue": "Bleue",
-      "bleue-marron": "Bleue-Marron",
-      "marron": "Marron"
-    };
-    return map[beltId] || "";
-  };
+  const beltLabelForSuivi = (beltId) => SUIVI_BELT_LABELS[beltId] || "";
   const updateCeintureInSuivi = () => {
     if (!active || !active.decision) return;
     const fullName = (active.name || "").trim();
@@ -2111,9 +2096,17 @@ function App() {
         + " \u2014 report\u00e9 depuis l'\u00c9valuateur"
     };
     const dateFR = exam.date.split("-").reverse().join("/");
-    const msg = isAdmis
+    let alerte = "";
+    const rangFiche = suiviBeltRank(active.suiviCeinture);
+    if (isAdmis && rangFiche !== -2 && rangFiche >= BELTS.findIndex((b) => b.id === active.beltId)) {
+      alerte += "\u26A0\uFE0F ATTENTION : sa fiche indique d\u00e9j\u00e0 la ceinture \u00ab " + active.suiviCeinture + " \u00bb. La grille not\u00e9e (" + newBelt + ") n'est pas au-dessus : v\u00e9rifiez la ceinture pr\u00e9sent\u00e9e.\n\n";
+    }
+    if (s && s.filled < s.allItems) {
+      alerte += "\u26A0\uFE0F Grille incompl\u00e8te : " + (s.allItems - s.filled) + " crit\u00e8re(s) non not\u00e9(s) sur " + s.allItems + ".\n\n";
+    }
+    const msg = alerte + (isAdmis
       ? "Reporter dans la fiche de \"" + fullName + "\" (app de suivi) :\n\n\u2022 Nouvelle ceinture : " + newBelt + "\n\u2022 Examens de grades : " + exam.grade + " \u2014 Re\u00e7u \u2014 " + dateFR + "\n\u2022 Observations : " + exam.obs + "\n\nCette action modifie la fiche de l'\u00e9l\u00e8ve."
-      : "Reporter dans la fiche de \"" + fullName + "\" (app de suivi) :\n\n\u2022 Examens de grades : " + exam.grade + " \u2014 Ajourn\u00e9 \u2014 " + dateFR + "\n\u2022 Observations : " + exam.obs + "\n\n(La ceinture actuelle de l'\u00e9l\u00e8ve n'est pas modifi\u00e9e.)";
+      : "Reporter dans la fiche de \"" + fullName + "\" (app de suivi) :\n\n\u2022 Examens de grades : " + exam.grade + " \u2014 Ajourn\u00e9 \u2014 " + dateFR + "\n\u2022 Observations : " + exam.obs + "\n\n(La ceinture actuelle de l'\u00e9l\u00e8ve n'est pas modifi\u00e9e.)");
     if (!confirm(msg)) return;
     const ref = (active.suiviId && active.suiviCol) ? { id: active.suiviId, col: active.suiviCol } : null;
     window.updateSuiviCeinture(fullName, isAdmis ? newBelt : "", ref, exam).then((res) => {
@@ -2139,6 +2132,8 @@ function App() {
   };
   const archiveActive = () => {
     if (!active.decision) return;
+    const stA = candidateStats(active);
+    if (stA && stA.filled < stA.allItems && !confirm("\u26A0\uFE0F Grille incompl\u00e8te : " + (stA.allItems - stA.filled) + " crit\u00e8re(s) non not\u00e9(s) sur " + stA.allItems + ".\n\nArchiver quand m\u00eame ?")) return;
     const archived = { ...active, status: "completed", completedAt: Date.now() };
     setHistory((prev) => [archived, ...prev]);
     setCandidates((prev) => {
@@ -2321,7 +2316,7 @@ function App() {
     flex: 1,
     textAlign: "center",
     minWidth: 64
-  } }, /* @__PURE__ */ React.createElement("b", { style: { fontFamily: "'Bricolage Grotesque',sans-serif" } }, v), " \u2014 ", SCORE_LABELS[v]))), view === "recap" ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(ScoreSummary, { stats }), belt.physique.length > 0 && /* @__PURE__ */ React.createElement(SectionBlock, { title: "\u{1F3C3} \xC9PREUVES PHYSIQUES", color: belt.accent }, belt.physique.map((p, i) => /* @__PURE__ */ React.createElement(CheckItem, { key: i, label: p, done: active.physDone[i] || false, onToggle: () => handlePhys(i) }))), /* @__PURE__ */ React.createElement("div", { style: { background: "white", borderRadius: 12, border: "1px solid #EAEAE4", padding: "14px 16px", marginBottom: 14, boxShadow: "0 1px 3px rgba(0,0,0,.04)" } }, /* @__PURE__ */ React.createElement("div", { style: { fontWeight: 800, fontSize: 13, marginBottom: 12, color: "#1F1F1F", fontFamily: "'Bricolage Grotesque',sans-serif", letterSpacing: 0.4 } }, "\u2696\uFE0F D\xC9CISION FINALE"), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 10 } }, ["admis", "ajourne"].map((d) => {
+  } }, /* @__PURE__ */ React.createElement("b", { style: { fontFamily: "'Bricolage Grotesque',sans-serif" } }, v), " \u2014 ", SCORE_LABELS[v]))), view === "recap" ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(ScoreSummary, { stats }), belt.physique.some(Boolean) && /* @__PURE__ */ React.createElement(SectionBlock, { title: "\u{1F3C3} \xC9PREUVES PHYSIQUES", color: belt.accent }, belt.physique.map((p, i) => p ? /* @__PURE__ */ React.createElement(CheckItem, { key: i, label: p, done: active.physDone[i] || false, onToggle: () => handlePhys(i) }) : null)), /* @__PURE__ */ React.createElement("div", { style: { background: "white", borderRadius: 12, border: "1px solid #EAEAE4", padding: "14px 16px", marginBottom: 14, boxShadow: "0 1px 3px rgba(0,0,0,.04)" } }, /* @__PURE__ */ React.createElement("div", { style: { fontWeight: 800, fontSize: 13, marginBottom: 12, color: "#1F1F1F", fontFamily: "'Bricolage Grotesque',sans-serif", letterSpacing: 0.4 } }, "\u2696\uFE0F D\xC9CISION FINALE"), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 10 } }, ["admis", "ajourne"].map((d) => {
     const isAdmis = d === "admis";
     const sel = active.decision === d;
     return /* @__PURE__ */ React.createElement("button", { key: d, onClick: () => setDecision(d), style: {
