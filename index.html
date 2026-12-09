@@ -76,6 +76,10 @@ window.CLUB = {
     students_competiteurs : "Compétiteurs"
   },
 
+  /* Médaille de l'app de Suivi débloquée quand un candidat est admis (défi « Réussir un
+     passage de grade »). Mettre "" pour ne pas y toucher. */
+  medailleCeinture : "ceinture",
+
   /* ── Firebase — projet du club (le même que l'app de Suivi) ──────── */
   firebase : {
     apiKey:            "AIzaSyDrASw_iU1DW6G24M7yxKZigeREYa5zOwk",
@@ -1871,7 +1875,7 @@ function App() {
       // la liste des élèves affichée suit tout de suite (sans tout relire)
       const nouvelle = admis ? beltLbl(c.beltId) : (res.beltUndone && c.beltApplied ? (c.beltApplied.from || "") : null);
       if (nouvelle !== null && lie) setStudents((prev) => prev ? prev.map((x) => (x._id === c.suiviId && x._col === c.suiviCol) ? { ...x, ceinture: nouvelle } : x) : prev);
-      return { suivi: "ok", slot: res.slot || null, slotFull: !!res.slotFull, beltApplied: admis ? { from: c.suiviCeinture || "", to: beltLbl(c.beltId) } : null };
+      return { suivi: "ok", slot: res.slot || null, slotFull: !!res.slotFull, medal: !!res.medal, beltApplied: admis ? { from: c.suiviCeinture || "", to: beltLbl(c.beltId) } : null };
     }
     if (res && (res.reason === "not-found" || res.reason === "no-name")) return { suivi: "none", introuvable: lie };
     return { suivi: "pending" };
@@ -1896,7 +1900,7 @@ function App() {
     STORE.archive(arch);
     const sAfter = saveSess({ done: sessRef.current.done.filter((x) => x !== c.id).concat([c.id]) });
     const nom = c.name || "Candidat";
-    if (r.suivi === "ok") say("✅ " + nom + (admis ? " — fiche de suivi à jour : " + beltLbl(c.beltId) : " — examen inscrit dans sa fiche (ajourné)") + (r.slotFull ? ". ⚠️ Le tableau des examens de sa fiche est déjà plein (3 lignes)." : ""), r.slotFull);
+    if (r.suivi === "ok") say("✅ " + nom + (admis ? " — fiche de suivi à jour : " + beltLbl(c.beltId) + (r.medal ? " · médaille 🥋 débloquée" : "") : " — examen inscrit dans sa fiche (ajourné)") + (r.slotFull ? ". ⚠️ Le tableau des examens de sa fiche est déjà plein (3 lignes)." : ""), r.slotFull);
     else if (r.suivi === "pending") say("⚠️ " + nom + " : évaluation enregistrée, mais sa fiche de suivi n'a pas pu être mise à jour (connexion). À refaire depuis « Résultats de la session ».", true);
     else say("✅ " + nom + " — évaluation enregistrée" + (r.introuvable ? ". ⚠️ Sa fiche de suivi est introuvable." : " (pas de fiche de suivi à ce nom)."), !!r.introuvable);
     const rest = mine.filter((x) => x.id !== c.id);
@@ -2095,7 +2099,7 @@ function App() {
     const dernierCand = mine.length <= 1;
     let effet;
     if (!c.decision) effet = "Choisissez la décision pour pouvoir valider.";
-    else if (c.decision === "admis") effet = lie ? h(React.Fragment, null, "Sa fiche de suivi passera en ", h("b", null, beltLbl(c.beltId)), ",", h("br"), "avec la date, le résultat et le score de l'examen.") : "Candidat hors liste : si une fiche de suivi porte ce nom, elle passera en " + beltLbl(c.beltId) + ".";
+    else if (c.decision === "admis") effet = lie ? h(React.Fragment, null, "Sa fiche de suivi passera en ", h("b", null, beltLbl(c.beltId)), ",", h("br"), "avec la date, le résultat et le score de l'examen" + (window.CLUB.medailleCeinture ? ", et la médaille 🥋 « Nouvelle ceinture »." : ".")) : "Candidat hors liste : si une fiche de suivi porte ce nom, elle passera en " + beltLbl(c.beltId) + ".";
     else effet = lie ? h(React.Fragment, null, "Sa ceinture ne change pas. L'examen est inscrit dans sa fiche de suivi comme ", h("b", null, "ajourné"), ".") : "Candidat hors liste : sa ceinture ne change pas.";
     return h("div", { className: "ev-app", "data-screen": "recap" },
       h("div", { className: "ev-hd" },
@@ -2630,7 +2634,7 @@ function App() {
           var normC = function(x){ return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); };
           var rendre = (!isAdmis && opts && opts.undoBelt && opts.undoBelt.to && normC(meta.ceinture) === normC(opts.undoBelt.to)) ? (opts.undoBelt.from || '') : null;
           if (rendre !== null) { meta.ceinture = rendre; update.meta = meta; }
-          var slot = null, slotFull = false;
+          var slot = null, slotFull = false, medaille = false;
           if (data.payload) {
             try {
               var pl = JSON.parse(data.payload);
@@ -2662,12 +2666,22 @@ function App() {
                   slotFull = true; // les 3 sessions sont d\u00e9j\u00e0 occup\u00e9es par d'autres grades
                 }
               }
+              // Défi « Nouvelle ceinture » : débloqué avec la ceinture ; retiré si la validation est corrigée
+              // en « ajourné » et qu'aucun autre examen réussi ne figure sur la fiche
+              var medId = window.CLUB.medailleCeinture;
+              if (medId) {
+                if (!Array.isArray(pl.medailles)) pl.medailles = [];
+                var mi = pl.medailles.indexOf(medId);
+                if (isAdmis && newBelt && mi === -1) { pl.medailles.push(medId); medaille = true; }
+                var encoreRecu = ['g1','g2','g3'].some(function(g){ return pl.gres && pl.gres[g] === 'recu'; });
+                if (!isAdmis && opts && opts.undoBelt && !encoreRecu && mi > -1) pl.medailles.splice(mi, 1);
+              }
               update.payload = JSON.stringify(pl);
             } catch(e) {}
           }
           if (!update.meta && !update.payload) return Promise.resolve({ ok:false, reason:'no-data' });
           return db.collection(col).doc(id).update(update)
-            .then(function(){ return { ok:true, group:col, slot:slot, slotFull:slotFull, beltUndone: rendre !== null }; })
+            .then(function(){ return { ok:true, group:col, slot:slot, slotFull:slotFull, beltUndone: rendre !== null, medal: medaille }; })
             .catch(function(e){ return { ok:false, reason:(e&&e.code)||'write-error' }; });
         }
         // 1) Lien direct par identifiant (le plus fiable)
