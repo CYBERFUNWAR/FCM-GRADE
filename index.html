@@ -229,13 +229,13 @@ window.CLUB = {
     .ev-stu.off{opacity:.62}
     .ev-stu .main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:9px 6px 9px 11px;background:none;border:none;text-align:left;color:inherit}
     .ev-stu .nm{font-size:15.5px;font-weight:700;display:block;line-height:1.2}
-    .ev-stu .bl{font-size:13px;color:#555;font-weight:500;display:flex;align-items:center;gap:5px;margin-top:4px;flex-wrap:wrap}
+    .ev-stu .bl{font-size:13px;color:#555;font-weight:500;display:flex;align-items:center;gap:4px;margin-top:4px;flex-wrap:wrap}
     .ev-stu .bl b{color:var(--ev-red);font-weight:700}
     .ev-stu .bl .ar{color:#999;font-weight:700;margin:0 1px}
-    .ev-stu .bl .nw{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+    .ev-stu .bl .nw{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
     .ev-stu .tag{font-size:12px;font-weight:700;color:#8a5a00;background:#FFF1D6;border-radius:6px;padding:2px 7px}
     .ev-stu .tag.g{color:#1A5E20;background:#E8F5E9}
-    .ev-stu .chg{flex-shrink:0;border:none;border-left:1.5px solid var(--ev-line);background:#FBF9F3;color:var(--ev-red);font-size:12px;font-weight:700;padding:0 10px;min-width:74px;line-height:1.2}
+    .ev-stu .chg{flex-shrink:0;border:none;border-left:1.5px solid var(--ev-line);background:#FBF9F3;color:var(--ev-red);font-size:12px;font-weight:700;padding:0 7px;min-width:66px;line-height:1.2}
     .ev-stu.on .chg{border-left-color:#E6D9B0;background:#F6EFD9}
     .ev-ck{width:26px;height:26px;border-radius:7px;border:2px solid #CFC9BA;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#fff;background:#fff}
     .on .ev-ck{background:var(--ev-ok);border-color:var(--ev-ok)}
@@ -254,6 +254,14 @@ window.CLUB = {
     .ev-nav .who{flex:1;text-align:center;min-width:0;background:none;border:none;color:#fff;padding:2px 4px}
     .ev-nav .who b{display:block;font-size:18px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .ev-nav .who span{font-size:12.5px;opacity:.92;font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    /* bandeau aux couleurs de la ceinture présentée */
+    .ev-belt{display:flex;align-items:center;justify-content:center;min-height:34px;margin-top:9px;border-radius:9px;border:2px solid rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.25);padding:4px 10px;animation:ev-pop .5s ease-out}
+    .ev-belt span{background:rgba(255,255,255,.94);color:#1b1b1b;border-radius:6px;padding:3px 12px;font-size:14px;font-weight:600;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+    .ev-belt b{font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+    @keyframes ev-pop{0%{transform:scale(1.07);filter:brightness(1.3)}100%{transform:none;filter:none}}
+    @media (prefers-reduced-motion:reduce){.ev-belt{animation:none}}
+    .ev-etat{display:block;width:100%;background:none;border:none;color:#fff;text-align:center;padding:2px 0 0;font-family:inherit}
+    .ev-alerte{display:block;width:100%;background:#FFF1D6;border:1.5px solid var(--ev-warn);color:#6b4500;border-radius:9px;padding:9px 10px;font-size:13.5px;font-weight:700;margin-bottom:10px;text-align:center;line-height:1.3}
     .ev-prog{height:6px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:9px;overflow:hidden}
     .ev-prog i{display:block;height:100%;background:var(--ev-gold);transition:width .2s}
     .ev-leg{display:flex;gap:5px;margin-bottom:10px}
@@ -262,7 +270,7 @@ window.CLUB = {
     .ev-sh{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--ev-red);border-bottom:2px solid var(--ev-gold);padding-bottom:4px;margin:14px 0 8px}
     .ev-sh:first-child{margin-top:2px}
     .ev-sh span{font-size:12.5px;color:#555;letter-spacing:0;text-transform:none;font-weight:600}
-    .ev-cr{background:#fff;border:1.5px solid var(--ev-line);border-radius:10px;padding:10px 10px;margin-bottom:7px;scroll-margin-top:150px}
+    .ev-cr{background:#fff;border:1.5px solid var(--ev-line);border-radius:10px;padding:10px 10px;margin-bottom:7px;scroll-margin-top:200px}
     .ev-cr.todo{border-color:var(--ev-warn);box-shadow:inset 4px 0 0 var(--ev-warn)}
     .ev-cr>b{display:block;font-size:15px;font-weight:700;line-height:1.2}
     .ev-cr>small{display:block;font-size:13px;color:#666;margin:3px 0 0;line-height:1.3}
@@ -1543,6 +1551,14 @@ function beltBgFromSuivi(txt) {
   if (r === -2) return "repeating-linear-gradient(45deg,#e4e0d4 0 4px,#fff 4px 8px)";
   return beltBgById(BELTS[r].id);
 }
+// Rang d'une ceinture pour classer de la plus basse à la plus haute (non renseignée, blanche … marron, puis noire par dan)
+function rangCeinture(txt) {
+  const r = suiviBeltRank(txt);
+  if (r !== 99) return r;
+  const m = /(\d+)/.exec(String(txt || ""));
+  return 99 + (m ? parseInt(m[1], 10) : 0);
+}
+const rangGrille = (id) => { const i = BELTS.findIndex((b) => b.id === id); return i < 0 ? 999 : i; };
 // La session de l'appareil : date de l'examen, examinateur, candidats déjà validés
 function loadSess() {
   let s = null;
@@ -1563,6 +1579,11 @@ function BeltChip({ bg, big }) {
 // pastille + nom de la ceinture, jamais séparés par un retour à la ligne
 function BeltTag({ id }) {
   return h("span", { className: "ev-nw" }, h(BeltChip, { bg: beltBgById(id) }), beltLbl(id));
+}
+// Bandeau aux couleurs de la ceinture présentée (dans l'en-tête, impossible à manquer en changeant de candidat)
+function BeltBand({ id }) {
+  return h("div", { className: "ev-belt", style: { background: beltBgById(id) }, "data-belt": id },
+    h("span", null, "Ceinture présentée : ", h("b", null, beltLbl(id))));
 }
 function Sheet({ title, onClose, children, foot }) {
   return h("div", { className: "ev-ov", onClick: (e) => { if (e.target === e.currentTarget && onClose) onClose(); } },
@@ -1645,7 +1666,8 @@ function App() {
     return n;
   };
 
-  const mine = useMemo(() => st.drafts.filter((c) => c.owner === DEVICE).sort((a, b) => (a.ord || a.createdAt || 0) - (b.ord || b.createdAt || 0)), [st.drafts]);
+  // mes candidats : de la ceinture présentée la plus basse à la plus haute, puis dans l'ordre où ils ont été cochés
+  const mine = useMemo(() => st.drafts.filter((c) => c.owner === DEVICE).sort((a, b) => (rangGrille(a.beltId) - rangGrille(b.beltId)) || ((a.ord || a.createdAt || 0) - (b.ord || b.createdAt || 0))), [st.drafts]);
   const others = useMemo(() => st.drafts.filter((c) => c.owner !== DEVICE), [st.drafts]);
 
   const [nav, setNav] = useState(() => {
@@ -1909,8 +1931,14 @@ function App() {
   // ══════════════ Affichage ══════════════
   const dotCls = !st.cloud ? "off" : (st.pending > 0 ? (st.online ? "wait" : "off") : (st.online ? "ok" : "off"));
   const statusTxt = !st.cloud ? "Mode local : les évaluations restent sur cet appareil."
-    : (!st.online ? "Hors connexion : vos notes sont gardées sur cet appareil et partiront dès le retour du réseau."
+    : !st.authed ? "Cet appareil n'est pas connecté au serveur : vos notes restent sur cet appareil. Déconnectez-vous puis reconnectez-vous, avec du réseau, pour les envoyer."
+    : (!st.online ? (st.err === "permission-denied" ? "Le serveur refuse l'enregistrement (droits d'accès) : vos notes restent sur cet appareil. Déconnectez-vous puis reconnectez-vous."
+      : "Hors connexion : vos notes sont gardées sur cet appareil et partiront dès le retour du réseau.")
       : (st.pending > 0 ? "Sauvegarde en cours…" : "Connecté — tout est sauvegardé" + (st.savedAt ? " (" + new Date(st.savedAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + ")" : "") + "."));
+  // Bien visible quand des notes n'arrivent pas au serveur (touchez pour le détail)
+  const alerteReseau = (st.ready && st.cloud && !st.online && st.pending > 0)
+    ? h("button", { type: "button", className: "ev-alerte", onClick: () => say(statusTxt, true) }, "⚠️ Pas de liaison avec le serveur — vos notes sont gardées sur cet appareil")
+    : null;
   const doneList = sess.done.map((id) => st.archives.find((a) => a.id === id)).filter(Boolean);
   const pendingFiches = st.archives.filter((a) => a.suivi === "pending");
   const menuBtn = h("button", { type: "button", className: "ev-pill", onClick: () => setSheet({ t: "menu" }), "aria-label": "Menu" }, h("span", { className: "ev-dot " + dotCls }), "☰ Menu");
@@ -1943,7 +1971,7 @@ function App() {
     const g = groupes.indexOf(group) >= 0 ? group : (groupes[0] || "");
     const q = sansAccent(search.trim());
     const liste = (students || []).filter((s) => q ? sansAccent((s.prenom || "") + " " + (s.nom || "") + " " + (s.nom || "") + " " + (s.prenom || "")).indexOf(q) >= 0 : s.groupe === g)
-      .sort((a, b) => sansAccent(a.nom + " " + a.prenom).localeCompare(sansAccent(b.nom + " " + b.prenom)));
+      .sort((a, b) => (rangCeinture(a.ceinture) - rangCeinture(b.ceinture)) || sansAccent(a.nom + " " + a.prenom).localeCompare(sansAccent(b.nom + " " + b.prenom)));
     const jour = todayISO();
     const validesJour = {};
     const aujourdhui = new Date().toDateString();
@@ -1954,6 +1982,7 @@ function App() {
         h("div", { className: "t" }, h("span", null, "\u{1F94B} Passage de grade"), menuBtn),
         h("div", { className: "m" }, "Choisissez les candidats de la session")),
       h("div", { className: "ev-body" },
+        alerteReseau,
         pendingFiches.length ? h("div", { className: "ev-card warn" },
           h("h4", null, "⚠️ " + pendingFiches.length + " fiche" + (pendingFiches.length > 1 ? "s" : "") + " de suivi à mettre à jour"),
           pendingFiches.slice(0, 6).map((a) => h("div", { className: "ev-row", key: a.id },
@@ -2006,7 +2035,7 @@ function App() {
                         auDela && !m ? h("span", { className: "tag" }, "pas de grille au-dessus") : null))),
                   (o || v) ? null : h("button", { type: "button", className: "chg", "aria-label": "Choisir la ceinture présentée par " + stuName(stu), onClick: () => setSheet({ t: "belt", stu }) }, "Autre", h("br"), "ceinture"));
               }),
-              h("div", { className: "ev-hint" }, "La ceinture proposée est la suivante. Touchez « Autre ceinture » pour en choisir une autre.")),
+              h("div", { className: "ev-hint" }, "Élèves classés de la ceinture la plus basse à la plus haute. La ceinture proposée est la suivante : touchez « Autre ceinture » pour en choisir une autre.")),
         h("button", { type: "button", className: "ev-btn sec", style: { marginTop: 6 }, onClick: () => setSheet({ t: "manual" }) }, "➕ Ajouter un candidat hors liste")),
       h("div", { className: "ev-foot" },
         h("button", { type: "button", className: "ev-btn p", disabled: !mine.length, onClick: () => start() },
@@ -2026,19 +2055,20 @@ function App() {
     const bloc = (titre, items, sec, corrige) => items.length ? h(React.Fragment, null,
       h("div", { className: "ev-sh" }, titre, h("span", null, sec.count + " / " + sec.total + " notés")),
       items.map((it) => h(CritRow, { key: c.id + it.id, item: it, value: c.scores[it.id], todo: aFaire(it), onChange: setScore, answer: corrige && peutCorrige ? it.answer : null }))) : null;
-    const de = c.suiviCeinture ? c.suiviCeinture + " → " + beltLbl(c.beltId) : "Grille " + beltLbl(c.beltId);
     return h("div", { className: "ev-app", "data-screen": "note" },
       h("div", { className: "ev-hd" },
         h("div", { className: "ev-nav" },
           h("button", { type: "button", className: "a", disabled: curIdx <= 0, "aria-label": "Candidat précédent", onClick: () => step(-1) }, "‹"),
           h("button", { type: "button", className: "who", "aria-label": "Liste des candidats", onClick: () => setSheet({ t: "cands" }) },
             h("b", null, c.name || "Sans nom"),
-            h("span", null, "Candidat " + (curIdx + 1) + " / " + mine.length + " · " + de + " ▾")),
+            h("span", null, "Candidat " + (curIdx + 1) + " / " + mine.length + (c.suiviCeinture ? " · actuellement " + c.suiviCeinture : "") + " ▾")),
           h("button", { type: "button", className: "a", disabled: curIdx >= mine.length - 1, "aria-label": "Candidat suivant", onClick: () => step(1) }, "›")),
+        h(BeltBand, { key: c.id + c.beltId, id: c.beltId }),
         h("div", { className: "ev-prog" }, h("i", { style: { width: (s.allItems ? Math.round(s.filled / s.allItems * 100) : 0) + "%" } })),
-        h("div", { className: "m", style: { textAlign: "center" } }, s.filled + " critère" + (s.filled > 1 ? "s" : "") + " noté" + (s.filled > 1 ? "s" : "") + " sur " + s.allItems,
-          h("span", { className: "ev-dot " + dotCls, style: { marginLeft: 8 }, title: statusTxt }))),
+        h("button", { type: "button", className: "m ev-etat", "aria-label": "État de la sauvegarde", onClick: () => say(statusTxt, dotCls !== "ok") }, s.filled + " critère" + (s.filled > 1 ? "s" : "") + " noté" + (s.filled > 1 ? "s" : "") + " sur " + s.allItems,
+          h("span", { className: "ev-dot " + dotCls, style: { marginLeft: 8 } }))),
       h("div", { className: "ev-body" },
+        alerteReseau,
         h("div", { className: "ev-leg" }, [0, 1, 2, 3].map((v) => h("span", { key: v, className: "ev-c" + v }, v + " " + SCORE_LABELS[v]))),
         bloc("Technique", belt.criteria, s.tech, false),
         bloc("Assaut", belt.assaut, s.ass, false),
@@ -2070,8 +2100,10 @@ function App() {
     return h("div", { className: "ev-app", "data-screen": "recap" },
       h("div", { className: "ev-hd" },
         h("div", { className: "t" }, h("span", null, c.name || "Sans nom"), h("button", { type: "button", className: "ev-pill", onClick: () => go("note") }, "‹ Retour aux notes")),
-        h("div", { className: "m" }, (c.suiviCeinture ? c.suiviCeinture + " → " : "") + beltLbl(c.beltId) + " · " + (c.examiner || "examinateur ?") + " · " + frDate(c.examDate))),
+        h("div", { className: "m" }, (c.suiviCeinture ? "Actuellement " + c.suiviCeinture + " · " : "") + (c.examiner || "examinateur ?") + " · " + frDate(c.examDate)),
+        h(BeltBand, { key: c.id + c.beltId, id: c.beltId })),
       h("div", { className: "ev-body" },
+        alerteReseau,
         h("div", { className: "ev-card" },
           h("div", { style: { display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 10 } },
             h("div", null, h("div", { className: "ev-big " + cls, "data-pct": s.pct }, s.pct + " %"),
@@ -2105,6 +2137,7 @@ function App() {
         h("div", { className: "t" }, h("span", null, "\u{1F3C1} Résultats de la session"), menuBtn),
         h("div", { className: "m" }, frDate(sess.date) + (sess.examiner ? " · " + sess.examiner : "") + " · " + doneList.length + " évaluation" + (doneList.length > 1 ? "s" : "") + (doneList.length ? " · " + adm + " admis" : ""))),
       h("div", { className: "ev-body" },
+        alerteReseau,
         mine.length ? h("div", { className: "ev-card gold" }, h("div", { style: { fontSize: 15, fontWeight: 700, marginBottom: 8 } }, "Il reste " + mine.length + " candidat" + (mine.length > 1 ? "s" : "") + " à évaluer"),
           h("button", { type: "button", className: "ev-btn p", onClick: () => start() }, "Continuer la session")) : null,
         doneList.length === 0 ? h("div", { className: "ev-empty" }, "Aucune évaluation validée pour l'instant.") : null,
@@ -2287,6 +2320,7 @@ function App() {
     repliEssai: false,
     pret: !!evGet(LS_DISTANT_S) || !!evGet(LS_ATTENTE), enLigne: false, authentifie: false,
     sauveA: 0, tailleS: 0, tailleA: 0, envoi: 0, minuterie: null, migration: false, v2: false,
+    erreur: '',                           // code de la dernière erreur d'envoi (vide si tout va bien)
     depuis: 0                             // depuis quand des modifications attendent d'être envoyées
   };
 
@@ -2318,7 +2352,7 @@ function App() {
     // hors connexion : le navigateur le dit, ou un envoi reste sans réponse depuis plus de 8 secondes
     var coupe = (typeof navigator !== 'undefined' && navigator.onLine === false) || (nbAttente > 0 && Date.now() - EV.depuis > 8000);
     return { drafts: enCours, archives: archives, ready: EV.pret, online: EV.enLigne && !coupe, authed: EV.authentifie,
-             savedAt: EV.sauveA, pending: nbAttente, size: Math.max(EV.tailleS, EV.tailleA), deviceId: evAppareil, cloud: !!EV.refS };
+             savedAt: EV.sauveA, pending: nbAttente, size: Math.max(EV.tailleS, EV.tailleA), deviceId: evAppareil, cloud: !!EV.refS, err: EV.erreur };
   }
   function evPrevenir(){ var e = evEtat(); EV.abonnes.slice().forEach(function(f){ try { f(e); } catch(err){ console.error(err); } }); }
   function evGarderAttente(){ evSet(LS_ATTENTE, JSON.stringify(EV.attente)); }
@@ -2381,7 +2415,7 @@ function App() {
         if (parti[k] !== null) { if (arch && !enRepli) EV.dA[k] = parti[k]; else EV.dS[k] = parti[k]; }
         delete EV.attente[k];
       });
-      EV.sauveA = Date.now(); EV.enLigne = true;
+      EV.sauveA = Date.now(); EV.enLigne = true; EV.erreur = '';
       evGarderAttente(); evGarderS(); if (cles.some(function(k){ return k.indexOf('arch_') === 0; })) evGarderA();
       updateSaveLabel(); evPrevenir();
       if (Object.keys(EV.attente).length) evProgrammer(60);
@@ -2392,7 +2426,7 @@ function App() {
         evPasserEnRepli(); EV.repliEssai = true; evProgrammer(0); return;
       }
       if (EV.repliEssai) { EV.repliEssai = false; EV.repli = false; evSet(LS_REPLI, ''); }   // ce n'était pas ça (pas connecté) : on annule le repli
-      EV.enLigne = false;
+      EV.enLigne = false; EV.erreur = (e && e.code) || 'erreur';
       console.log('Sauvegarde différée :', e && e.code);
       var lbl = document.getElementById('fb-label'); if (lbl) lbl.textContent = 'Sauvegarde locale uniquement';
       evPrevenir(); evProgrammer(15000);
@@ -2505,7 +2539,7 @@ function App() {
         if (EV.ecouteA) { try { EV.ecouteA(); } catch(e){} EV.ecouteA = null; }
         try {
           EV.ecouteS = EV.refS.onSnapshot({ includeMetadataChanges: true }, evRecuS, function(err){
-            EV.ecouteS = null; EV.enLigne = false; EV.pret = true;
+            EV.ecouteS = null; EV.enLigne = false; EV.pret = true; EV.erreur = (err && err.code) || 'erreur';
             setBar(false, err && err.code === 'permission-denied' ? 'Connexion requise' : 'Mode local');
             evPrevenir();
           });
