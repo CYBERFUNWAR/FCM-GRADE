@@ -70,10 +70,7 @@ window.CLUB = {
     students_enfants      : "Enfants",
     students_ados         : "Adolescents",
     students_adultes      : "Adultes",
-    students_seniors      : "Seniors",
-    students_aerokick     : "Aérokick",
-    students_sensei       : "Sensei",
-    students_competiteurs : "Compétiteurs"
+    students_sensei       : "Sensei"
   },
 
   /* Médaille de l'app de Suivi débloquée quand un candidat est admis (défi « Réussir un
@@ -796,7 +793,7 @@ const BELTS = [
       {
         id: "vt1",
         label: "Lexique complet des techniques d\xE9fensives",
-        answer: "Parade bloquante, parade chass\xE9e, parade de protection, esquive sur place, esquive avec d\xE9placement, d\xE9calage lat\xE9ral, d\xE9bordement, contre-attaque."
+        answer: "Blocage, parade, esquive sur place, esquive avec d\xE9placement, d\xE9calage lat\xE9ral, d\xE9bordement, contre-attaque."
       },
       {
         id: "vt2",
@@ -1201,233 +1198,177 @@ function downloadCSV(filename, csvString) {
     URL.revokeObjectURL(url);
   }, 100);
 }
+// ══════════ FICHE D'ÉVALUATION IMPRIMÉE (mêmes couleurs que les écrans) ══════════
 function buildPrintHTML(belt, candidate) {
-  const { name, scores, physDone, decision, obs, examiner, jury, examDate } = candidate;
-  const BG = SCORE_COLORS, TXT = SCORE_TEXT;
-  const beltBg = belt.half && belt.bg2 ? `linear-gradient(135deg, ${belt.bg} 50%, ${belt.bg2} 50%)` : belt.bg;
-  const calc = (items) => {
-    const f = items.filter((i) => scores[i.id] !== void 0 && scores[i.id] !== null);
-    return { score: f.reduce((a, i) => a + scores[i.id], 0), max: f.length * 3 };
+  const c = candidate;
+  const e = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const scores = c.scores || {}, physDone = c.physDone || {};
+  const s = candidateStats(c);
+  const complet = s.allItems > 0 && s.filled === s.allItems;
+  const beltBg = belt.half && belt.bg2 ? `linear-gradient(90deg, ${belt.bg} 50%, ${belt.bg2} 50%)` : belt.bg;
+  const nomCeinture = SUIVI_BELT_LABELS[belt.id] || belt.name;
+  const date = c.examDate ? String(c.examDate).split("-").reverse().join("/") : new Date().toLocaleDateString("fr-FR");
+  const note = (id) => {
+    const v = scores[id];
+    if (v === void 0 || v === null) return `<td class="n vide">—</td>`;
+    return `<td class="n" style="background:${SCORE_COLORS[v]};color:${SCORE_TEXT[v]}">${v} — ${SCORE_LABELS[v]}</td>`;
   };
-  const tech = calc(belt.criteria), ass = calc(belt.assaut), th = calc(belt.theorie);
-  const total = tech.score + ass.score + th.score;
-  const maxT = tech.max + ass.max + th.max;
-  const pct = maxT > 0 ? Math.round(total / maxT * 100) : 0;
-  const admitted = pct >= belt.threshold;
-  const scoreCell = (id) => {
-    const s = scores[id];
-    if (s === void 0 || s === null) return `<td style="text-align:center;color:#bbb;font-size:11px">\u2014</td>`;
-    return `<td style="text-align:center;background:${BG[s]};color:${TXT[s]};font-weight:700;font-size:11px">${s} \u2014 ${SCORE_LABELS[s]}</td>`;
-  };
-  const techTable = (items) => `
-    <h3 style="margin:14px 0 4px;font-size:11px;background:#2A2A2A;color:white;padding:5px 10px;border-radius:4px;letter-spacing:.4px">\u{1F4CB} TECHNIQUE</h3>
-    <table style="width:100%;border-collapse:collapse;font-size:10.5px;margin-bottom:4px">
-      <thead><tr style="background:#f1f1f1">
-        <th style="text-align:left;padding:5px 8px;width:42%">Crit\xE8re</th>
-        <th style="text-align:left;padding:5px 8px;width:34%;color:#666;font-weight:400">Description</th>
-        <th style="text-align:center;padding:5px 6px;width:24%">Note</th>
-      </tr></thead>
-      <tbody>${items.map((it, i) => `
-        <tr style="background:${i % 2 === 0 ? "white" : "#fafafa"}">
-          <td style="padding:5px 8px;font-weight:600;border-bottom:1px solid #eee">${it.label}</td>
-          <td style="padding:5px 8px;color:#777;border-bottom:1px solid #eee">${it.desc || ""}</td>
-          ${scoreCell(it.id)}
-        </tr>`).join("")}
-      </tbody>
-    </table>`;
-  const assautTable = (items) => items.length === 0 ? "" : `
-    <h3 style="margin:14px 0 4px;font-size:11px;background:#2A2A2A;color:white;padding:5px 10px;border-radius:4px;letter-spacing:.4px">\u{1F94A} ASSAUT / OPPOSITION</h3>
-    <table style="width:100%;border-collapse:collapse;font-size:10.5px;margin-bottom:4px">
-      <tbody>${items.map((it, i) => `
-        <tr style="background:${i % 2 === 0 ? "white" : "#fafafa"}">
-          <td style="padding:5px 8px;font-weight:600;border-bottom:1px solid #eee;width:65%">${it.label}</td>
-          ${scoreCell(it.id)}
-        </tr>`).join("")}
-      </tbody>
-    </table>`;
-  const theoryTable = (items) => `
-    <h3 style="margin:14px 0 4px;font-size:11px;background:#2A2A2A;color:white;padding:5px 10px;border-radius:4px;letter-spacing:.4px">\u{1F4DA} TH\xC9ORIE</h3>
-    <table style="width:100%;border-collapse:collapse;font-size:10.5px;margin-bottom:4px">
-      <tbody>${items.map((it, i) => `
-        <tr style="background:${i % 2 === 0 ? "white" : "#fafafa"}">
-          <td style="padding:5px 8px;font-weight:600;border-bottom:1px solid #eee;width:65%">${it.label}</td>
-          ${scoreCell(it.id)}
-        </tr>`).join("")}
-      </tbody>
-    </table>`;
-  const physiqueSection = !belt.physique.some(Boolean) ? "" : `
-    <h3 style="margin:14px 0 4px;font-size:11px;background:#2A2A2A;color:white;padding:5px 10px;border-radius:4px;letter-spacing:.4px">\u{1F3C3} \xC9PREUVES PHYSIQUES</h3>
-    <table style="width:100%;border-collapse:collapse;font-size:10.5px;margin-bottom:4px">
-      <tbody>${belt.physique.map((p, i) => !p ? "" : `
-        <tr style="background:${i % 2 === 0 ? "white" : "#fafafa"}">
-          <td style="padding:5px 8px;border-bottom:1px solid #eee;width:70%">${p}</td>
-          <td style="padding:5px 8px;text-align:center;font-weight:700;color:${physDone[i] ? "#15803d" : "#bbb"};border-bottom:1px solid #eee">
-            ${physDone[i] ? "\u2713 Valid\xE9" : "\u25CB Non valid\xE9"}
-          </td>
-        </tr>`).join("")}
-      </tbody>
-    </table>`;
-  const decisionBox = decision === "admis" ? `<div style="background:#DCFCE7;border:2px solid #15803D;color:#14532D;padding:10px 14px;border-radius:6px;font-weight:700;font-size:13px;text-align:center">\u2705 ADMIS(E) \u2014 Score ${pct}% (seuil ${belt.threshold}%)</div>` : decision === "ajourne" ? `<div style="background:#FEE2E2;border:2px solid #B91C1C;color:#7F1D1D;padding:10px 14px;border-radius:6px;font-weight:700;font-size:13px;text-align:center">\u274C AJOURN\xC9(E) \u2014 Score ${pct}% (seuil ${belt.threshold}%)</div>` : `<div style="background:#F3F4F6;border:2px dashed #9CA3AF;color:#4B5563;padding:10px 14px;border-radius:6px;font-weight:700;font-size:13px;text-align:center">\u26A0\uFE0F D\xE9cision non rendue \u2014 Score ${pct}% (seuil ${belt.threshold}%)</div>`;
+  const bloc = (titre, items, sec, avecDesc) => !items.length ? "" : `
+    <h3><span>${titre}</span><em>${sec.score} / ${sec.max}</em></h3>
+    <table class="g"><tbody>${items.map((it) => `<tr>
+      <td class="l">${e(it.label)}${avecDesc && it.desc ? `<small>${e(it.desc)}</small>` : ""}</td>${note(it.id)}</tr>`).join("")}
+    </tbody></table>`;
+  const phys = (belt.physique || []).map((p, i) => ({ p, i })).filter((x) => x.p);
+  let verdict;
+  if (c.decision === "admis") verdict = `<div class="dec ok">✅ ADMIS(E)<span>Score ${s.pct} % · seuil ${belt.threshold} %</span></div>`;
+  else if (c.decision === "ajourne") verdict = `<div class="dec ko">AJOURNÉ(E)<span>Score ${s.pct} % · seuil ${belt.threshold} %</span></div>`;
+  else verdict = `<div class="dec nd">Décision non rendue<span>${complet ? "Score" : "Score provisoire"} ${s.pct} % · seuil ${belt.threshold} %${complet ? "" : " · " + s.filled + " critère(s) noté(s) sur " + s.allItems}</span></div>`;
+  // grilles longues (Bleue, Marron…) : mise en page resserrée pour tenir sur une seule page A4
+  const lignes = belt.criteria.length + belt.assaut.length + belt.theorie.length + phys.length;
   return `
-    <div style="font-family:'Manrope','Segoe UI',sans-serif;color:#222;max-width:780px;margin:0 auto;padding:0">
-      <div style="background:${beltBg};color:${belt.text};padding:14px 18px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-        <div>
-          <div style="font-size:18px;font-weight:800;letter-spacing:.5px">${belt.badge} ${belt.name}</div>
-          <div style="font-size:11px;opacity:.85">${belt.kyu} \u2014 ${belt.level}</div>
-        </div>
-        <div style="text-align:right;font-size:11px;line-height:1.5">
-          <div><b>Candidat(e) :</b> ${name || "\u2014"}</div>
-          <div><b>Date :</b> ${examDate ? new Date(examDate).toLocaleDateString("fr-FR") : (/* @__PURE__ */ new Date()).toLocaleDateString("fr-FR")}</div>
-          <div>Seuil : <b>${belt.threshold}%</b> ${belt.half ? "(demi-grade)" : "(grade plein)"}</div>
-        </div>
-      </div>
-
-      ${decisionBox}
-
-      ${(examiner || jury) ? `<div style="margin-top:8px;background:#fafafa;border:1px solid #eee;border-radius:4px;padding:6px 12px;font-size:10px;color:#555">${examiner ? `<b>Examinateur :</b> ${examiner.replace(/</g, "&lt;")}` : ""}${(examiner && jury) ? " &nbsp;\u2022&nbsp; " : ""}${jury ? `<b>Jury :</b> ${jury.replace(/</g, "&lt;")}` : ""}</div>` : ""}
-
-      <div style="margin:10px 0 4px;display:flex;gap:6px">
-        <div style="flex:1;background:white;border:1px solid #ddd;border-radius:4px;padding:6px 10px">
-          <div style="font-size:9px;color:#888;text-transform:uppercase;letter-spacing:.5px">Technique</div>
-          <div style="font-size:14px;font-weight:700">${tech.score}/${tech.max}</div>
-        </div>
-        ${belt.assaut.length > 0 ? `<div style="flex:1;background:white;border:1px solid #ddd;border-radius:4px;padding:6px 10px">
-          <div style="font-size:9px;color:#888;text-transform:uppercase;letter-spacing:.5px">Assaut</div>
-          <div style="font-size:14px;font-weight:700">${ass.score}/${ass.max}</div>
-        </div>` : ""}
-        <div style="flex:1;background:white;border:1px solid #ddd;border-radius:4px;padding:6px 10px">
-          <div style="font-size:9px;color:#888;text-transform:uppercase;letter-spacing:.5px">Th\xE9orie</div>
-          <div style="font-size:14px;font-weight:700">${th.score}/${th.max}</div>
-        </div>
-        <div style="flex:1.2;background:#2A2A2A;color:white;border-radius:4px;padding:6px 10px">
-          <div style="font-size:9px;opacity:.7;text-transform:uppercase;letter-spacing:.5px">Score global</div>
-          <div style="font-size:14px;font-weight:700">${pct}% (${total}/${maxT})</div>
-        </div>
-      </div>
-
-      ${techTable(belt.criteria)}
-      ${assautTable(belt.assaut)}
-      ${theoryTable(belt.theorie)}
-      ${physiqueSection}
-
-      ${obs ? `<div style="margin-top:10px;background:#fafafa;border:1px solid #eee;border-radius:4px;padding:8px 12px">
-        <div style="font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Observations de l'examinateur</div>
-        <div style="font-size:11px;color:#333;white-space:pre-wrap">${obs.replace(/</g, "&lt;")}</div>
-      </div>` : ""}
-
-      <table style="width:100%;border-collapse:collapse;margin-top:14px;font-size:10px">
-        <tr>
-          <td style="border:1px solid #ddd;padding:8px 10px;width:33%;height:55px;vertical-align:top">
-            <b>Signature de l'examinateur</b><br/>
-            <span style="color:#555;font-size:10px">${examiner ? examiner.replace(/</g, "&lt;") : '<span style=\'color:#999;font-size:9px\'>Nom + signature</span>'}</span>
-          </td>
-          <td style="border:1px solid #ddd;padding:8px 10px;width:33%;height:55px;vertical-align:top;border-left:none">
-            <b>Tampon du club</b>
-          </td>
-          <td style="border:1px solid #ddd;padding:8px 10px;width:33%;height:55px;vertical-align:top;border-left:none">
-            <b>Signature du / de la candidat(e)</b>
-          </td>
-        </tr>
-      </table>
-
-      <div style="margin-top:10px;text-align:center;font-size:9px;color:#aaa">
-        ${window.CLUB.piedImpression} \u2014 ${(/* @__PURE__ */ new Date()).toLocaleDateString("fr-FR")} \u2014 Cr\xE9\xE9 par Julien Boulet
-      </div>
-    </div>`;
+  <div class="fiche${lignes >= 19 ? " dense" : ""}">
+    <div class="tete">
+      <div><b>${e(window.CLUB.nom)}</b><span>Fiche d'évaluation — passage de grade</span></div>
+      <div class="dt">${date}</div>
+    </div>
+    <div class="cand">
+      <div class="qui"><small>Candidat(e)</small><b>${e(c.name) || "—"}</b>${c.suiviCeinture ? `<span>Ceinture actuelle : ${e(c.suiviCeinture)}</span>` : ""}</div>
+      <div class="ceint" style="background:${beltBg}"><span>Ceinture présentée : <b>${e(nomCeinture)}</b></span></div>
+    </div>
+    <div class="jury">${c.examiner ? `<b>Examinateur :</b> ${e(c.examiner)}` : ""}${c.examiner && c.jury ? " &nbsp;·&nbsp; " : ""}${c.jury ? `<b>Jury :</b> ${e(c.jury)}` : ""}${(c.examiner || c.jury) ? " &nbsp;·&nbsp; " : ""}${e(belt.kyu || "")}${belt.half ? " (demi-grade)" : ""}</div>
+    ${verdict}
+    <div class="tuiles">
+      <div><small>Technique</small><b>${s.tech.score} / ${s.tech.max}</b></div>
+      ${belt.assaut.length ? `<div><small>Assaut</small><b>${s.ass.score} / ${s.ass.max}</b></div>` : ""}
+      <div><small>Théorie</small><b>${s.th.score} / ${s.th.max}</b></div>
+      <div class="tot"><small>Score global</small><b>${s.pct} % <i>(${s.total} / ${s.max})</i></b></div>
+    </div>
+    ${bloc("Technique", belt.criteria, s.tech, true)}
+    ${bloc("Assaut / opposition", belt.assaut, s.ass, false)}
+    ${bloc("Théorie (à l'oral)", belt.theorie, s.th, false)}
+    ${phys.length ? `<h3><span>Épreuve physique</span></h3><table class="g"><tbody>${phys.map((x) => `<tr><td class="l">${e(x.p)}</td><td class="n ${physDone[x.i] ? "fait" : "vide"}">${physDone[x.i] ? "✓ Réalisée" : "Non réalisée"}</td></tr>`).join("")}</tbody></table>` : ""}
+    ${(c.obs || "").trim() ? `<div class="obs"><small>Observations de l'examinateur</small>${e(c.obs)}</div>` : ""}
+    <table class="sig"><tr>
+      <td><b>Signature de l'examinateur</b><span>${e(c.examiner) || ""}</span></td>
+      <td><b>Tampon du club</b></td>
+      <td><b>Signature du / de la candidat(e)</b></td>
+    </tr></table>
+    <div class="pied">${e(window.CLUB.piedImpression)} — ${new Date().toLocaleDateString("fr-FR")} — Créé par Julien Boulet</div>
+  </div>`;
 }
-function handlePrint(belt, candidate) {
-  const inner = buildPrintHTML(belt, candidate);
-  const safeName = (candidate.name || "candidat").replace(/[^a-zA-Z0-9_-]/g, "_");
-  const title = `Evaluation_${safeName}_${belt.id}`;
+// Ouvre une fenêtre prête à imprimer avec une ou plusieurs fiches (une par page)
+function printFiches(candidats) {
+  const liste = (candidats || []).map((c) => ({ c, b: BELTS.find((x) => x.id === c.beltId) })).filter((x) => x.b);
+  if (!liste.length) return;
+  const safe = (t) => String(t || "candidat").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9_-]/g, "_");
+  const title = liste.length === 1 ? `Evaluation_${safe(liste[0].c.name)}_${liste[0].b.id}` : `Evaluations_session_${liste.length}_fiches`;
+  const R = window.CLUB.couleurs.principale || "#7B0000", G = window.CLUB.couleurs.accent || "#C9A84C";
   const fullHTML = `<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title}</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500..800&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap">
   <style>
-    * { box-sizing: border-box; }
-    body { font-family: 'Manrope', 'Segoe UI', Arial, sans-serif; margin: 20px; background: #fff; color: #222; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-family: 'Barlow', 'Segoe UI', Arial, sans-serif; margin: 0; padding: 16px; background: #EAE3D2; color: #222; }
+    .fiche { max-width: 780px; margin: 0 auto 18px; background: #fff; padding: 16px 18px; border-radius: 8px; }
+    .tete { display: flex; justify-content: space-between; align-items: center; background: ${R}; color: #fff; border-bottom: 3px solid ${G}; border-radius: 6px 6px 0 0; padding: 10px 14px; }
+    .tete b { display: block; font-size: 17px; font-weight: 800; letter-spacing: .3px; }
+    .tete span { font-size: 11.5px; opacity: .92; }
+    .tete .dt { font-size: 14px; font-weight: 700; white-space: nowrap; }
+    .cand { display: flex; gap: 12px; align-items: stretch; margin-top: 10px; }
+    .qui { flex: 1; min-width: 0; }
+    .qui small, .tuiles small, .obs small { display: block; font-size: 9px; color: #777; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; }
+    .qui b { display: block; font-size: 20px; font-weight: 800; line-height: 1.15; }
+    .qui span { font-size: 11px; color: #555; }
+    .ceint { flex: 1.1; display: flex; align-items: center; justify-content: center; border: 2px solid #222; border-radius: 8px; padding: 6px 8px; min-height: 44px; }
+    .ceint span { background: rgba(255,255,255,.94); border-radius: 5px; padding: 3px 10px; font-size: 12px; font-weight: 600; text-align: center; }
+    .ceint b { font-weight: 800; text-transform: uppercase; letter-spacing: .3px; }
+    .jury { margin-top: 8px; font-size: 10.5px; color: #444; }
+    .dec { margin-top: 8px; border: 2px solid; border-radius: 7px; padding: 7px 12px; font-size: 15px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .dec span { font-size: 11.5px; font-weight: 600; }
+    .dec.ok { background: #E8F5E9; border-color: #1A7E2E; color: #1A5E20; }
+    .dec.ko { background: #FCE7E7; border-color: #C62828; color: #9B1C1C; }
+    .dec.nd { background: #FFF1D6; border-color: #E8900C; color: #6b4500; }
+    .tuiles { display: flex; gap: 6px; margin-top: 8px; }
+    .tuiles div { flex: 1; background: #FBF7EC; border: 1px solid #EFE8D8; border-radius: 6px; padding: 5px 9px; }
+    .tuiles b { font-size: 14px; font-weight: 700; }
+    .tuiles .tot { flex: 1.3; background: ${R}; border-color: ${R}; color: #fff; }
+    .tuiles .tot small { color: rgba(255,255,255,.8); }
+    .tuiles i { font-style: normal; font-weight: 500; font-size: 11px; opacity: .9; }
+    h3 { display: flex; justify-content: space-between; align-items: baseline; margin: 11px 0 3px; font-size: 11px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: ${R}; border-bottom: 2px solid ${G}; padding-bottom: 2px; break-after: avoid; }
+    h3 em { font-style: normal; font-size: 10.5px; color: #555; letter-spacing: 0; text-transform: none; font-weight: 600; }
+    table.g { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+    table.g tr { break-inside: avoid; }
+    table.g td { padding: 4px 8px; border-bottom: 1px solid #eee; vertical-align: middle; }
+    table.g tr:nth-child(even) td.l { background: #FCFAF5; }
+    td.l { font-weight: 600; }
+    td.l small { display: block; font-weight: 400; color: #777; font-size: 9.5px; }
+    td.n { width: 24%; text-align: center; font-weight: 700; white-space: nowrap; }
+    td.n.vide { color: #bbb; font-weight: 500; }
+    td.n.fait { color: #1A7E2E; }
+    .obs { margin-top: 9px; background: #FBF7EC; border: 1px solid #EFE8D8; border-radius: 6px; padding: 7px 10px; font-size: 11px; white-space: pre-wrap; break-inside: avoid; }
+    .obs small { margin-bottom: 3px; }
+    table.sig { width: 100%; border-collapse: collapse; margin-top: 11px; font-size: 10px; break-inside: avoid; }
+    table.sig td { border: 1px solid #ccc; padding: 6px 9px; width: 33.3%; height: 54px; vertical-align: top; }
+    table.sig span { display: block; color: #555; margin-top: 2px; }
+    .pied { margin-top: 7px; text-align: center; font-size: 9px; color: #999; }
+    .dense table.g { font-size: 9.8px; }
+    .dense table.g td { padding: 2.2px 8px; }
+    .dense td.l small { font-size: 8.6px; line-height: 1.15; }
+    .dense h3 { margin-top: 7px; }
+    .dense .qui b { font-size: 17px; }
+    .dense .ceint { min-height: 36px; }
+    .dense .dec { padding: 5px 12px; font-size: 14px; margin-top: 6px; }
+    .dense .tuiles { margin-top: 6px; }
+    .dense .tuiles div { padding: 3px 9px; }
+    .dense .cand { margin-top: 7px; }
+    .dense .obs { margin-top: 6px; padding: 5px 10px; font-size: 10.5px; }
+    .dense table.sig { margin-top: 7px; }
+    .dense table.sig td { height: 42px; }
+    .dense .pied { margin-top: 4px; }
+    .barre { position: sticky; top: 0; z-index: 5; max-width: 780px; margin: 0 auto 12px; background: #1b1b1b; color: #fff; border: 2px solid ${G}; border-radius: 10px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+    .barre button { font-family: inherit; font-weight: 800; font-size: 14px; border-radius: 8px; padding: 9px 14px; cursor: pointer; border: 1.5px solid ${G}; background: ${G}; color: #3A2C00; }
+    .barre button.f { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); margin-left: 6px; }
     @media print {
-      @page { size: A4; margin: 12mm 14mm; }
-      body { margin: 0; }
-      .__noprint__ { display: none !important; }
+      @page { size: A4; margin: 10mm 12mm; }
+      body { padding: 0; background: #fff; }
+      .barre { display: none !important; }
+      .fiche { max-width: none; margin: 0; padding: 0; border-radius: 0; break-after: page; }
+      .fiche:last-child { break-after: auto; }
     }
-    .__topbar__ {
-      position: sticky; top: 0; background: #1F1F1F; color: white; padding: 10px 14px;
-      display: flex; justify-content: space-between; align-items: center; margin: -20px -20px 16px;
-      border-radius: 0 0 8px 8px;
-    }
-    .__topbar__ button {
-      background: white; color: #1F1F1F; border: none; border-radius: 6px;
-      padding: 8px 16px; font-weight: 700; cursor: pointer; font-size: 13px;
-      font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: .3px;
-    }
-    .__topbar__ button:hover { background: #FCD34D; }
   </style>
 </head>
 <body>
-  <div class="__topbar__ __noprint__">
-    <span style="font-weight:700;font-size:13px;letter-spacing:.3px">\u{1F4C4} Fiche d'\xE9valuation pr\xEAte</span>
-    <span>
-      <button onclick="window.print()">\u{1F5A8}\uFE0F Imprimer / PDF</button>
-      <button onclick="window.close()" style="background:transparent;color:white;border:1px solid rgba(255,255,255,.4);margin-left:6px">\u2715 Fermer</button>
-    </span>
+  <div class="barre">
+    <span>\u{1F4C4} ${liste.length === 1 ? "Fiche d'évaluation prête" : liste.length + " fiches d'évaluation prêtes (une par page)"}</span>
+    <span><button onclick="window.print()">\u{1F5A8} Imprimer / PDF</button><button class="f" onclick="window.close()">✕ Fermer</button></span>
   </div>
-  ${inner}
+  ${liste.map((x) => buildPrintHTML(x.b, x.c)).join("\n")}
   <script>
-    // Auto-trigger print dialog once fonts/layout are settled
-    window.addEventListener('load', function() {
-      setTimeout(function(){ try { window.print(); } catch(e) {} }, 400);
-    });
+    window.addEventListener('load', function(){ setTimeout(function(){ try { window.print(); } catch(e) {} }, 500); });
   <\/script>
 </body>
 </html>`;
   let w = null;
-  try {
-    w = window.open("", "_blank", "width=820,height=940,scrollbars=yes");
-  } catch (e) {
-    w = null;
-  }
+  try { w = window.open("", "_blank", "width=860,height=940,scrollbars=yes"); } catch (err) { w = null; }
   if (w && w.document) {
-    try {
-      w.document.open();
-      w.document.write(fullHTML);
-      w.document.close();
-      try {
-        w.focus();
-      } catch (e) {
-      }
-      return;
-    } catch (e) {
-      try {
-        w.close();
-      } catch (e2) {
-      }
-    }
+    try { w.document.open(); w.document.write(fullHTML); w.document.close(); try { w.focus(); } catch (err) {} return; }
+    catch (err) { try { w.close(); } catch (e2) {} }
   }
+  // fenêtre bloquée par le navigateur : on télécharge la page, à ouvrir puis imprimer
   try {
     const blob = new Blob([fullHTML], { type: "text/html;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url;
-    a.download = title + ".html";
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(() => {
-      try {
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      } catch (e) {
-      }
-    }, 200);
-    console.log(
-      "[Karat\xE9 FC] Pop-up bloqu\xE9. Fiche t\xE9l\xE9charg\xE9e en HTML \u2014 ouvre-la puis Ctrl+P / Cmd+P pour imprimer ou exporter en PDF."
-    );
-  } catch (err) {
-    console.error("[Karat\xE9 FC] Impossible d'ouvrir la fen\xEAtre d'impression.", err);
-  }
+    a.href = url; a.download = title + ".html";
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (err) {} }, 200);
+  } catch (err) { console.error("Impossible d'ouvrir la fenêtre d'impression.", err); }
 }
+function handlePrint(belt, candidate) { printFiches([candidate]); }
 function StatsView({ history, onClose }) {
   if (!history || history.length === 0) {
     return React.createElement("div", { style: { padding: "14px 12px" } },
@@ -1541,7 +1482,7 @@ const lsGet = (k) => { try { return window.localStorage.getItem(k); } catch (e) 
 const lsSet = (k, v) => { try { window.localStorage.setItem(k, v); } catch (e) {} };
 const todayISO = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const frDate = (iso) => { const p = String(iso || "").split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : (iso || ""); };
-const sansAccent = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const sansAccent = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const hasNote = (v) => v !== void 0 && v !== null;
 const nbNotes = (c) => Object.keys(c.scores || {}).filter((k) => hasNote(c.scores[k])).length;
 const beltLbl = (id) => SUIVI_BELT_LABELS[id] || id;
@@ -2157,6 +2098,7 @@ function App() {
           h("button", { type: "button", className: "ev-ic", "aria-label": "Corriger l'évaluation de " + (a.name || ""), title: "Corriger", onClick: () => reopen(a) }, "✏️"),
           h("button", { type: "button", className: "ev-ic", "aria-label": "Imprimer la fiche de " + (a.name || ""), title: "Imprimer", onClick: () => printCand(a) }, "\u{1F5A8}"))),
         doneList.length ? h("div", { className: "ev-hint" }, "✏️ corriger une évaluation · \u{1F5A8} imprimer la fiche du candidat") : null,
+        doneList.length > 1 ? h("button", { type: "button", className: "ev-btn sec", style: { marginTop: 4, marginBottom: 8 }, onClick: () => printFiches(doneList) }, "\u{1F5A8} Imprimer toutes les fiches (" + doneList.length + ")") : null,
         isAdmin && doneList.length ? h("button", { type: "button", className: "ev-btn sec", style: { marginTop: 4 }, onClick: () => downloadCSV("session-" + sess.date + ".csv", candidatesToCSV(doneList)) }, "⬇️ Exporter la session (CSV / Excel)") : null),
       h("div", { className: "ev-foot" },
         h("button", { type: "button", className: "ev-btn p", onClick: () => go("session", null) }, mine.length ? "‹ Retour à la session" : "Ajouter d'autres candidats"),
