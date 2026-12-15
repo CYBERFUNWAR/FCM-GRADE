@@ -2578,11 +2578,12 @@ function App() {
           var normC = function(x){ return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); };
           var rendre = (!isAdmis && opts && opts.undoBelt && opts.undoBelt.to && normC(meta.ceinture) === normC(opts.undoBelt.to)) ? (opts.undoBelt.from || '') : null;
           if (rendre !== null) { meta.ceinture = rendre; update.meta = meta; }
-          var slot = null, slotFull = false, medaille = false;
+          var slot = null, slotFull = false, medaille = false, gradeFinal = false;
           if (data.payload) {
             try {
               var pl = JSON.parse(data.payload);
               if (!pl.fields) pl.fields = {};
+              var ceintureAvant = pl.fields.ceinture;
               if (isAdmis && newBelt) pl.fields.ceinture = newBelt;
               if (rendre !== null) pl.fields.ceinture = rendre;
               // \u2500\u2500 Report de l'examen dans le tableau \u00ab Examens de grades \u00bb (g1/g2/g3) \u2500\u2500
@@ -2620,12 +2621,28 @@ function App() {
                 var encoreRecu = ['g1','g2','g3'].some(function(g){ return pl.gres && pl.gres[g] === 'recu'; });
                 if (!isAdmis && opts && opts.undoBelt && !encoreRecu && mi > -1) pl.medailles.splice(mi, 1);
               }
+              // « Grade final obtenu » (bilan annuel de la fiche) : suit le dernier grade réussi.
+              // Un texte écrit à la main par le professeur n'est jamais remplacé : seulement un champ vide ou un simple nom de ceinture.
+              var sansC = function(x){ return normC(x).replace(/^ceinture /, ''); };
+              var connus = ['Blanche', 'Noire', ceintureAvant, newBelt, opts && opts.undoBelt && opts.undoBelt.from, opts && opts.undoBelt && opts.undoBelt.to, pl.fields.g1g, pl.fields.g2g, pl.fields.g3g];
+              try { if (typeof SUIVI_BELT_LABELS !== 'undefined') Object.keys(SUIVI_BELT_LABELS).forEach(function(k){ connus.push(SUIVI_BELT_LABELS[k]); }); } catch(e) {}
+              var gf = sansC(pl.fields['grade-final']);
+              var gfLibre = !gf || connus.some(function(x){ return x && sansC(x) === gf; });
+              if (isAdmis && newBelt && gfLibre) { pl.fields['grade-final'] = 'Ceinture ' + newBelt; gradeFinal = true; }
+              // validation corrigée en « ajourné » : on revient au dernier grade réellement réussi (ou au champ vide)
+              if (!isAdmis && opts && opts.undoBelt && opts.undoBelt.to && gf && gf === sansC(opts.undoBelt.to)) {
+                var dernierG = '', dernierD = '';
+                ['g1','g2','g3'].forEach(function(k){
+                  if (pl.gres && pl.gres[k] === 'recu' && pl.fields[k+'g'] && String(pl.fields[k+'d'] || '') >= dernierD) { dernierG = pl.fields[k+'g']; dernierD = String(pl.fields[k+'d'] || ''); }
+                });
+                pl.fields['grade-final'] = dernierG; gradeFinal = true;
+              }
               update.payload = JSON.stringify(pl);
             } catch(e) {}
           }
           if (!update.meta && !update.payload) return Promise.resolve({ ok:false, reason:'no-data' });
           return db.collection(col).doc(id).update(update)
-            .then(function(){ return { ok:true, group:col, slot:slot, slotFull:slotFull, beltUndone: rendre !== null, medal: medaille }; })
+            .then(function(){ return { ok:true, group:col, slot:slot, slotFull:slotFull, beltUndone: rendre !== null, medal: medaille, gradeFinal: gradeFinal }; })
             .catch(function(e){ return { ok:false, reason:(e&&e.code)||'write-error' }; });
         }
         // 1) Lien direct par identifiant (le plus fiable)
