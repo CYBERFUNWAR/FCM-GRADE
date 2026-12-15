@@ -1800,6 +1800,7 @@ function App() {
     date: c.examDate || todayISO(),
     grade: "Ceinture " + beltLbl(c.beltId),
     result: c.decision === "admis" ? "recu" : "ajourne",
+    comment: (c.obs || "").trim(),
     obs: "Score " + (s ? s.pct : 0) + "% (seuil " + (s && s.belt ? s.belt.threshold : "?") + "%)" + (c.examiner ? " — Exam. : " + c.examiner : "") + " — reporté depuis l'Évaluateur"
   });
   const pousserFiche = async (c) => {
@@ -1837,7 +1838,7 @@ function App() {
     const r = await pousserFiche(c);
     const arch = { ...c, status: "completed", completedAt: Date.now(), suivi: r.suivi, pctFinal: s ? s.pct : 0 };
     delete arch.reopened;
-    if (r.suivi === "ok") arch.beltApplied = r.beltApplied;
+    if (r.suivi === "ok") { arch.beltApplied = r.beltApplied; arch.obsFiche = true; }
     STORE.archive(arch);
     const sAfter = saveSess({ done: sessRef.current.done.filter((x) => x !== c.id).concat([c.id]) });
     const nom = c.name || "Candidat";
@@ -1856,9 +1857,25 @@ function App() {
     setBusy(true);
     const r = await pousserFiche(a);
     setBusy(false);
-    if (r.suivi === "ok") { STORE.putArchive({ ...a, suivi: "ok", beltApplied: r.beltApplied }); say("✅ Fiche de suivi de " + (a.name || "ce candidat") + " mise à jour."); }
+    if (r.suivi === "ok") { STORE.putArchive({ ...a, suivi: "ok", beltApplied: r.beltApplied, obsFiche: true }); say("✅ Fiche de suivi de " + (a.name || "ce candidat") + " mise à jour."); }
     else if (r.suivi === "none") { STORE.putArchive({ ...a, suivi: "none" }); say("Aucune fiche de suivi trouvée pour " + (a.name || "ce candidat") + ".", true); }
     else say("⚠️ Toujours pas de connexion avec les fiches de suivi. Réessayez plus tard.", true);
+  };
+  // Observations saisies avant que l'Évaluateur ne les reporte dans les fiches : rattrapage en une fois
+  const obsARattraper = (st.archives || []).filter((a) => a.suivi === "ok" && !a.obsFiche && (a.obs || "").trim() && (a.name || "").trim());
+  const rattraperObs = async () => {
+    if (busy || !obsARattraper.length || typeof window.updateSuiviCeinture !== "function") return;
+    const ok = await confirmUI({ title: "Reporter les observations dans les fiches ?", lines: [obsARattraper.length + " évaluation(s) déjà validée(s) ont des observations qui ne figurent pas encore dans la fiche de suivi.", "Elles seront ajoutées dans le bilan de chaque élève, rubrique « Observations libres », que la famille peut consulter. Rien d'autre n'est modifié."], ok: "Reporter", cancel: "Annuler" });
+    if (!ok) return;
+    setBusy(true);
+    let fait = 0, rate = 0;
+    for (const a of obsARattraper) {
+      let res = null;
+      try { res = await attendre(window.updateSuiviCeinture((a.name || "").trim(), "", (a.suiviId && a.suiviCol) ? { id: a.suiviId, col: a.suiviCol } : null, examDe(a, candidateStats(a)), { commentOnly: true }), 12000); } catch (e) { res = null; }
+      if (res && res.ok) { fait++; STORE.putArchive({ ...a, obsFiche: true }); } else rate++;
+    }
+    setBusy(false);
+    say((fait ? "✅ Observations reportées dans " + fait + " fiche(s) de suivi." : "") + (rate ? (fait ? " " : "") + "⚠️ " + rate + " fiche(s) n'ont pas pu être mises à jour (connexion ou fiche introuvable)." : ""), !!rate);
   };
   const reopen = async (a) => {
     const lines = ["L'évaluation revient dans votre session : vous pourrez corriger les notes ou la décision, puis valider de nouveau."];
@@ -2068,6 +2085,7 @@ function App() {
           h("button", { type: "button", className: c.decision === "ajourne" ? "ko" : "", "aria-pressed": c.decision === "ajourne", onClick: () => upd(c, { decision: "ajourne", decisionManual: true }) }, "Ajourné(e)")),
         h("div", { className: "ev-sh" }, "Observations"),
         h("textarea", { className: "ev-obs", value: c.obs || "", placeholder: "Points forts, axes d'amélioration…", "aria-label": "Observations", onChange: (e) => upd(c, { obs: e.target.value }) }),
+        h("div", { className: "ev-hint", id: "ev-obs-info", style: { textAlign: "left", margin: "5px 2px 0", fontSize: 12.5 } }, "Reportées dans le bilan de sa fiche de suivi (« Observations libres »), que la famille peut consulter."),
         h("div", { className: "ev-hint", style: { marginTop: 12 } }, effet)),
       h("div", { className: "ev-foot" },
         h("button", { type: "button", className: "ev-btn p", disabled: !c.decision || busy, onClick: validate }, busy ? "Enregistrement…" : (dernierCand ? "✅ Valider et terminer la session" : "✅ Valider et passer au suivant")),
@@ -2136,6 +2154,7 @@ function App() {
           } }, "🗑️"))),
         nb.all ? h("div", { className: "ev-hint" }, "✏️ corriger · 🖨 imprimer la fiche · 🗑️ supprimer") : null),
       h("div", { className: "ev-foot" },
+        obsARattraper.length ? h("button", { type: "button", className: "ev-btn sec", id: "ev-obs-rattrapage", style: { marginBottom: 8 }, disabled: busy, onClick: rattraperObs }, busy ? "Envoi en cours…" : "💬 Reporter " + obsARattraper.length + " observation" + (obsARattraper.length > 1 ? "s" : "") + " dans les fiches de suivi") : null,
         h("button", { type: "button", className: "ev-btn p", disabled: !nb.all, onClick: () => downloadCSV("historique-passages-" + todayISO() + ".csv", candidatesToCSV(st.archives)) }, "⬇️ Exporter toute l'archive (CSV / Excel)")));
   }
 
@@ -2578,7 +2597,8 @@ function App() {
           var normC = function(x){ return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); };
           var rendre = (!isAdmis && opts && opts.undoBelt && opts.undoBelt.to && normC(meta.ceinture) === normC(opts.undoBelt.to)) ? (opts.undoBelt.from || '') : null;
           if (rendre !== null) { meta.ceinture = rendre; update.meta = meta; }
-          var slot = null, slotFull = false, medaille = false, gradeFinal = false;
+          var slot = null, slotFull = false, medaille = false, gradeFinal = false, commentaire = false;
+          var soloComm = !!(opts && opts.commentOnly);   // rattrapage : on ne reporte que les observations
           if (data.payload) {
             try {
               var pl = JSON.parse(data.payload);
@@ -2587,7 +2607,7 @@ function App() {
               if (isAdmis && newBelt) pl.fields.ceinture = newBelt;
               if (rendre !== null) pl.fields.ceinture = rendre;
               // \u2500\u2500 Report de l'examen dans le tableau \u00ab Examens de grades \u00bb (g1/g2/g3) \u2500\u2500
-              if (exam && exam.grade) {
+              if (exam && exam.grade && !soloComm) {
                 if (!pl.gres) pl.gres = {};
                 var norm = function(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); };
                 var slots = ['g1','g2','g3'];
@@ -2637,12 +2657,27 @@ function App() {
                 });
                 pl.fields['grade-final'] = dernierG; gradeFinal = true;
               }
+              // Observations de l'examinateur → « Observations libres » du bilan : une ligne par passage de grade,
+              // remplacée si l'examen est corrigé, retirée si les observations sont effacées. Le reste du texte n'est jamais touché.
+              if (exam && exam.grade && typeof exam.comment === 'string') {
+                var obsTxt = exam.comment.replace(/\s+/g, ' ').trim();
+                var obsL = String(pl.fields['b-libre'] || '').split(/\r?\n/);
+                var obsRe = /^Passage de grade du [^\u2014]*\u2014 (.+) \([^()]*\) : /;
+                var obsI = -1;
+                obsL.forEach(function(l, i){ var m = obsRe.exec(l); if (m && normC(m[1]) === normC(exam.grade)) obsI = i; });
+                var obsD = /^\d{4}-\d\d-\d\d$/.test(exam.date || '') ? exam.date.split('-').reverse().join('/') : (exam.date || '');
+                var obsLigne = obsTxt ? 'Passage de grade du ' + obsD + ' \u2014 ' + exam.grade + ' (' + (exam.result === 'ajourne' ? '\u00e0 repasser' : 'r\u00e9ussi') + ') : ' + obsTxt : '';
+                var obsAvant = obsL.join('\n');
+                if (obsI > -1) { if (obsLigne) obsL[obsI] = obsLigne; else obsL.splice(obsI, 1); }
+                else if (obsLigne) { while (obsL.length && !obsL[obsL.length - 1].trim()) obsL.pop(); obsL.push(obsLigne); }
+                if (obsL.join('\n') !== obsAvant) { pl.fields['b-libre'] = obsL.join('\n'); commentaire = true; }
+              }
               update.payload = JSON.stringify(pl);
             } catch(e) {}
           }
           if (!update.meta && !update.payload) return Promise.resolve({ ok:false, reason:'no-data' });
           return db.collection(col).doc(id).update(update)
-            .then(function(){ return { ok:true, group:col, slot:slot, slotFull:slotFull, beltUndone: rendre !== null, medal: medaille, gradeFinal: gradeFinal }; })
+            .then(function(){ return { ok:true, group:col, slot:slot, slotFull:slotFull, beltUndone: rendre !== null, medal: medaille, gradeFinal: gradeFinal, comment: commentaire }; })
             .catch(function(e){ return { ok:false, reason:(e&&e.code)||'write-error' }; });
         }
         // 1) Lien direct par identifiant (le plus fiable)
